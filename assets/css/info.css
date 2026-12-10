@@ -50,9 +50,12 @@
 .faq__a-body {
   padding: 0 52px 16px 16px;    /* text column lines up with the question (24 px chevron + 12 gap on the right) */
   display: flex; flex-direction: column; gap: 8px;
-  font-size: 13px; font-weight: 400; line-height: 1.45; color: var(--label-medium);
+  font-size: 12px; font-weight: 400; line-height: 18px; color: var(--label-medium);   /* open answer follows the 2025 live page (know-more.css): 12/18 text, small round grey bullets */
 }
-.faq__a-body ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.faq__a-body p { margin: 0; }
+.faq__a-body ul { list-style: none; margin: 0; padding: 0 0 0 10px; }
+.faq__a-body li { position: relative; padding-left: 15px; margin-bottom: 5px; line-height: 16px; }
+.faq__a-body li::before { content: ""; position: absolute; left: 0; top: 6px; width: 4px; height: 4px; border-radius: 50%; background: var(--label-medium); }
 .faq__a-body strong { font-weight: 600; color: var(--label-high); }
 
 /* ---------- Have a question (same block as the landing, rules copied from landing.css) ---------- */

@@ -1,6 +1,6 @@
 /* Categories & criteria (V08.1, V09.1–V09.4, V10.1 · W07.1, W08.1–W08.3, W09.1).
    Figma: Categories card list, Region header, Premium / Tab, Premium / List row, Filter chip,
-   Region filter sheet. Expanded list rows are not drawn in Figma: their content style is ours. */
+   Region filter sheet. Expanded list rows are not drawn in Figma: their content follows the 2025 live page. */
 
 /* Colours Figma uses here that the shared tokens don't have */
 [data-theme="dark"] {
@@ -98,22 +98,20 @@
 .cc-acc__panel { padding: 0 15px 15px; }
 .cc-acc__panel[hidden] { display: none; }
 
-/* Criteria text inside an open row (our style: Figma has no open state) */
-.crit { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--cc-muted); font-size: 13px; color: var(--label-medium); }
-.crit h4 { margin: 4px 0 0; font-size: 12px; font-weight: 700; color: var(--label-high); }
-.crit h4:first-child { margin-top: 0; }
-.crit p { margin: 0; }
-.crit ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.crit li { position: relative; padding-left: 18px; }
-.crit li::before {
-  content: ""; position: absolute; left: 0; top: 0; width: 6px; height: 14px;
-  background: url("../img/3607b6f9ccc9cc8b.svg") 0 0 / 6px 14px no-repeat;
-}
+/* Criteria text inside an open row. Figma has no open state, so the layout follows the 2025 live page
+   (categories-criteria-listing.css: 12 px text, regular sub-heads, small round grey bullets, gold award name,
+   hairline between awards), in this year's colours so it works in both themes. */
+.crit { display: flex; flex-direction: column; padding: 2px 5px 0; font-size: 12px; line-height: 16px; color: var(--label-medium); }
+.crit h4 { margin: 10px 0; font-size: 12px; line-height: 14px; font-weight: 400; color: var(--label-high); }
+.crit p { margin: 0 0 5px; }
+.crit ul { list-style: none; margin: 0; padding: 0 0 0 10px; }
+.crit li { position: relative; padding-left: 15px; margin-bottom: 5px; }
+.crit li::before { content: ""; position: absolute; left: 0; top: 6px; width: 4px; height: 4px; border-radius: 50%; background: var(--label-medium); }
 .crit strong { font-weight: 600; color: var(--label-high); }
 /* Popularity: one block per award */
-.crit__award { display: flex; flex-direction: column; gap: 8px; }
-.crit__award + .crit__award { padding-top: 12px; border-top: 1px solid var(--cc-muted); }
-.crit__award > h4:first-child { font-size: 14px; font-weight: 600; color: var(--yellow); }
+.crit__award { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--cc-muted); }
+.crit__award:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+.crit__award > h4:first-child { color: var(--yellow); }
 
 /* Region picker: Filter chip with a down arrow, kept in reach at the bottom */
 .cc-picker {
