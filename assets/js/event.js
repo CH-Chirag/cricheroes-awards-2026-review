@@ -4,9 +4,9 @@
     name: 'CricHeroes Awards 2026',
     url: 'https://cricheroes.com/awards',
     details: "Celebrating cricket's unsung heroes. Join us for CricHeroes Awards 2026 honouring grassroots cricketers and their community contributions. Learn more at https://cricheroes.com/awards.",
-    start: '2027-01-24T12:00:00+05:30',     // 24 Jan 2027, 12:00 pm IST
-    calStart: '20270124T120000',
-    calEnd: '20270124T123000'
+    start: '2027-01-27T12:00:00+05:30',     // 27 Jan 2027 (content doc); 12:00 pm IST is assumed
+    calStart: '20270127T120000',
+    calEnd: '20270127T123000'
   };
 
   // Countdown

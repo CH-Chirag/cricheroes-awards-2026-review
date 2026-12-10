@@ -31,14 +31,14 @@
     </div>
     <p class="eyebrow">CricHeroes</p>
     <h1 class="display-s gold-text hero__title">Awards 2026</h1>
-    <p class="body-s c-medium hero__text">This is our tribute to the passion and dedication of players and community members who created sheer magic in grassroots cricket throughout&nbsp;2026.</p>
-    <a class="btn-gold hero__cta" href="know-more.html">Know more</a>
+    <p class="body-s c-medium hero__text">Celebrating the players and community heroes who made grassroots cricket special in&nbsp;2026.</p>
+    <a class="btn-gold hero__cta" href="know-more.html">How the Awards work</a>
   </section>
 
-  <!-- Countdown + add to calendar: carried over from the 2025 build (not drawn in Figma). Event: 24 Jan 2027, 12:00 pm IST. ?event=countdown-over shows the state after the reveal time. -->
+  <!-- Countdown + add to calendar: carried over from the 2025 build (not drawn in Figma). Event: 27 Jan 2027 (date from the content doc; the 12:00 pm IST time is assumed). ?event=countdown-over shows the state after the reveal time. -->
   <section class="event" aria-labelledby="h-event">
     <div class="card event__card">
-      <p class="label-m-em c-yellow" id="h-event">Winners revealed on 24&nbsp;Jan&nbsp;2027</p>
+      <p class="label-m-em c-yellow" id="h-event">Winners revealed on 27&nbsp;Jan&nbsp;2027</p>
       <ul class="countdown" id="countdown" role="timer" aria-label="Time left until the winners are revealed">
         <li><span class="countdown__num" id="days">00</span><span class="label-s c-medium">Days</span></li>
         <li><span class="countdown__num" id="hours">00</span><span class="label-s c-medium">Hours</span></li>
@@ -51,13 +51,34 @@
 
   <!-- Quick links -->
   <nav class="quick-links" aria-label="Awards sections">
-    <a class="card tile tile--wide" href="popularity-categories.html">
+    <!-- Popularity tile changes by situation (content doc). ?state=before | voted | closed; default is voting open. Closed: no tile. -->
+    <a class="card tile tile--wide" href="popularity-categories.html" data-when="before">
       <span class="icon-badge"><img src="../assets/img/384617319700598a.svg" alt=""></span>
       <span class="tile__text">
         <span class="label-l c-high">Popularity Awards</span>
-        <span class="label-s c-medium">Vote for your favourites across 10 categories.</span>
+        <span class="label-s c-medium">Your favourites are in. Meet the nominees across 10&nbsp;categories.</span>
+      </span>
+      <span class="link-gold">See nominees</span>
+      <img class="ring ring--110" src="../assets/img/a8b7f2d8187360e1.svg" alt="">
+      <img class="ring ring--68" src="../assets/img/c47bd57108722fa1.svg" alt="">
+    </a>
+    <a class="card tile tile--wide" href="popularity-categories.html" data-when="open">
+      <span class="icon-badge"><img src="../assets/img/384617319700598a.svg" alt=""></span>
+      <span class="tile__text">
+        <span class="label-l c-high">Popularity Awards</span>
+        <span class="label-s c-medium">Your vote decides the winner. Pick your favourites across 10&nbsp;categories.</span>
       </span>
       <span class="link-gold">Vote now</span>
+      <img class="ring ring--110" src="../assets/img/a8b7f2d8187360e1.svg" alt="">
+      <img class="ring ring--68" src="../assets/img/c47bd57108722fa1.svg" alt="">
+    </a>
+    <a class="card tile tile--wide" href="nominees-voted.html" data-when="voted">
+      <span class="icon-badge"><img src="../assets/img/384617319700598a.svg" alt=""></span>
+      <span class="tile__text">
+        <span class="label-l c-high">Popularity Awards</span>
+        <span class="label-s c-medium">Your vote is in. See where your favourites&nbsp;stand.</span>
+      </span>
+      <span class="link-gold">See results</span>
       <img class="ring ring--110" src="../assets/img/a8b7f2d8187360e1.svg" alt="">
       <img class="ring ring--68" src="../assets/img/c47bd57108722fa1.svg" alt="">
     </a>
@@ -68,7 +89,7 @@
       </span>
       <span class="tile__text">
         <span class="label-l c-high">Categories &amp; criteria</span>
-        <span class="label-s c-medium">See all categories and how winners are chosen.</span>
+        <span class="label-s c-medium">Find your category and see what it takes to&nbsp;win.</span>
       </span>
       <span class="link-gold">Explore</span>
       <img class="ring ring--110" src="../assets/img/a8b7f2d8187360e1.svg" alt="">
@@ -80,10 +101,10 @@
         <img class="t-light" src="../assets/img/ccf2d8440d1bdc73.svg" alt="">
       </span>
       <span class="tile__text">
-        <span class="label-l c-high">Past winners</span>
-        <span class="label-s c-medium">Meet the heroes of past editions.</span>
+        <span class="label-l c-high">Award winners</span>
+        <span class="label-s c-medium">Meet the heroes from five editions of the&nbsp;Awards.</span>
       </span>
-      <span class="link-gold">Know more</span>
+      <span class="link-gold">See winners</span>
       <img class="ring ring--110" src="../assets/img/a8b7f2d8187360e1.svg" alt="">
       <img class="ring ring--68" src="../assets/img/c47bd57108722fa1.svg" alt="">
     </a>
@@ -93,49 +114,93 @@
   <section class="section" aria-labelledby="h-updates">
     <h2 class="gala-head" id="h-updates"><span class="gala-head__text">Latest updates</span></h2>
     <div class="carousel" data-carousel="updates">
-      <article class="card update-card">
-        <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="CricHeroes awards 2025" width="1200" height="630">
+      <article class="card update-card" data-when="before">
+        <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
         <div class="update-card__text">
-          <h3 class="label-l c-high">Introducing the Player of the Decade award</h3>
-          <p class="label-s c-medium">To celebrate 10 years of CricHeroes, a special award for the player who has shone brightest over the&nbsp;decade.</p>
+          <p class="update-card__meta"><span class="tag">New</span><span class="label-s c-medium">December&nbsp;2026</span></p>
+          <h3 class="label-l c-high">Popularity voting opens on 7&nbsp;January&nbsp;2027</h3>
+          <p class="label-s c-medium">Vote for your favourite players and community heroes across 10 categories, from 7 to 24&nbsp;January&nbsp;2027. You get one vote in each category, on the CricHeroes app or the&nbsp;web.</p>
         </div>
-        <a class="btn-gold btn-gold--block" href="#" onclick="designNote('latest update', 'opens the blog post or update page for this card'); return false;">Know more</a>
+        <a class="btn-gold btn-gold--block" href="popularity-categories.html">See nominees</a>
+        <img class="ring ring--150 t-dark" src="../assets/img/fc52ad1ad9e31a7b.svg" alt="">
+        <img class="ring ring--93 t-dark" src="../assets/img/7e3059c12759a1fb.svg" alt="">
+        <img class="ring ring--150 t-light" src="../assets/img/06473c9afdb7aaa5.svg" alt="">
+        <img class="ring ring--93 t-light" src="../assets/img/b546c1188a3ebb57.svg" alt="">
+      </article>
+      <article class="card update-card" data-when="open voted">
+        <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
+        <div class="update-card__text">
+          <p class="update-card__meta"><span class="tag">Live</span><span class="label-s c-medium">7&nbsp;Jan&nbsp;2027</span></p>
+          <h3 class="label-l c-high">Popularity voting is now open</h3>
+          <p class="label-s c-medium">Your vote decides the winner. Pick your favourites across 10 categories before voting closes on 24&nbsp;January&nbsp;2027. You get one vote in each category, on the CricHeroes app or the&nbsp;web.</p>
+        </div>
+        <a class="btn-gold btn-gold--block" href="popularity-categories.html">Vote now</a>
+        <img class="ring ring--150 t-dark" src="../assets/img/fc52ad1ad9e31a7b.svg" alt="">
+        <img class="ring ring--93 t-dark" src="../assets/img/7e3059c12759a1fb.svg" alt="">
+        <img class="ring ring--150 t-light" src="../assets/img/06473c9afdb7aaa5.svg" alt="">
+        <img class="ring ring--93 t-light" src="../assets/img/b546c1188a3ebb57.svg" alt="">
+      </article>
+      <article class="card update-card" data-when="closed">
+        <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
+        <div class="update-card__text">
+          <p class="update-card__meta"><span class="tag">Voting closed</span><span class="label-s c-medium">24&nbsp;Jan&nbsp;2027</span></p>
+          <h3 class="label-l c-high">Thank you for voting</h3>
+          <p class="label-s c-medium">Voting is now closed. Winners will be announced on 27&nbsp;January.</p>
+        </div>
+        <a class="btn-gold btn-gold--block" href="popularity-categories.html">See nominees</a>
         <img class="ring ring--150 t-dark" src="../assets/img/fc52ad1ad9e31a7b.svg" alt="">
         <img class="ring ring--93 t-dark" src="../assets/img/7e3059c12759a1fb.svg" alt="">
         <img class="ring ring--150 t-light" src="../assets/img/06473c9afdb7aaa5.svg" alt="">
         <img class="ring ring--93 t-light" src="../assets/img/b546c1188a3ebb57.svg" alt="">
       </article>
       <article class="card update-card">
-        <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="CricHeroes awards 2025" width="1200" height="630">
+        <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
         <div class="update-card__text">
-          <h3 class="label-l c-high">Introducing the Player of the Decade award</h3>
-          <p class="label-s c-medium">To celebrate 10 years of CricHeroes, a special award for the player who has shone brightest over the&nbsp;decade.</p>
+          <p class="update-card__meta"><span class="tag">New</span></p>
+          <h3 class="label-l c-high">Introducing Player of the Decade</h3>
+          <p class="label-s c-medium">Our first-ever award for the players who have been with us every season since 2017. One for Tennis, one for&nbsp;Leather.</p>
         </div>
-        <a class="btn-gold btn-gold--block" href="#" onclick="designNote('latest update', 'opens the blog post or update page for this card'); return false;">Know more</a>
+        <a class="btn-gold btn-gold--block" href="update-player-of-the-decade.html">See the criteria</a>
         <img class="ring ring--150 t-dark" src="../assets/img/fc52ad1ad9e31a7b.svg" alt="">
         <img class="ring ring--93 t-dark" src="../assets/img/7e3059c12759a1fb.svg" alt="">
         <img class="ring ring--150 t-light" src="../assets/img/06473c9afdb7aaa5.svg" alt="">
         <img class="ring ring--93 t-light" src="../assets/img/b546c1188a3ebb57.svg" alt="">
       </article>
       <article class="card update-card">
-        <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="CricHeroes awards 2025" width="1200" height="630">
+        <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
         <div class="update-card__text">
-          <h3 class="label-l c-high">Introducing the Player of the Decade award</h3>
-          <p class="label-s c-medium">To celebrate 10 years of CricHeroes, a special award for the player who has shone brightest over the&nbsp;decade.</p>
+          <p class="update-card__meta"><span class="tag">Stories</span></p>
+          <h3 class="label-l c-high">Meet the players behind the trophies</h3>
+          <p class="label-s c-medium">Stories of our past winners, their cricket and their journeys, in their own&nbsp;words.</p>
         </div>
-        <a class="btn-gold btn-gold--block" href="#" onclick="designNote('latest update', 'opens the blog post or update page for this card'); return false;">Know more</a>
+        <a class="btn-gold btn-gold--block" href="#" onclick="designNote('latest update', 'opens the past winners stories on the blog'); return false;">Read stories</a>
         <img class="ring ring--150 t-dark" src="../assets/img/fc52ad1ad9e31a7b.svg" alt="">
         <img class="ring ring--93 t-dark" src="../assets/img/7e3059c12759a1fb.svg" alt="">
         <img class="ring ring--150 t-light" src="../assets/img/06473c9afdb7aaa5.svg" alt="">
         <img class="ring ring--93 t-light" src="../assets/img/b546c1188a3ebb57.svg" alt="">
       </article>
       <article class="card update-card">
-        <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="CricHeroes awards 2025" width="1200" height="630">
+        <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
         <div class="update-card__text">
-          <h3 class="label-l c-high">Introducing the Player of the Decade award</h3>
-          <p class="label-s c-medium">To celebrate 10 years of CricHeroes, a special award for the player who has shone brightest over the&nbsp;decade.</p>
+          <p class="update-card__meta"><span class="tag">Guide</span></p>
+          <h3 class="label-l c-high">Everything you need to know about the Awards</h3>
+          <p class="label-s c-medium">Who can win, how winners are chosen and what they take&nbsp;home.</p>
         </div>
-        <a class="btn-gold btn-gold--block" href="#" onclick="designNote('latest update', 'opens the blog post or update page for this card'); return false;">Know more</a>
+        <a class="btn-gold btn-gold--block" href="know-more.html">Read the guide</a>
+        <img class="ring ring--150 t-dark" src="../assets/img/fc52ad1ad9e31a7b.svg" alt="">
+        <img class="ring ring--93 t-dark" src="../assets/img/7e3059c12759a1fb.svg" alt="">
+        <img class="ring ring--150 t-light" src="../assets/img/06473c9afdb7aaa5.svg" alt="">
+        <img class="ring ring--93 t-light" src="../assets/img/b546c1188a3ebb57.svg" alt="">
+      </article>
+      <article class="card update-card">
+        <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
+        <div class="update-card__text">
+          <p class="update-card__meta"><span class="label-s c-medium">December&nbsp;2026</span></p>
+          <h3 class="label-l c-high">Meet our Hall of Famers</h3>
+          <p class="label-s c-medium">Hall of Fame honours whole careers on CricHeroes, not one season. Every player in it earned their place over years of&nbsp;matches.</p>
+          <p class="label-s c-medium">Read about everyone who has made it so far, and their&nbsp;journey.</p>
+        </div>
+        <a class="btn-gold btn-gold--block" href="#" onclick="designNote('latest update', 'opens the Hall of Fame stories on the blog'); return false;">Read their stories</a>
         <img class="ring ring--150 t-dark" src="../assets/img/fc52ad1ad9e31a7b.svg" alt="">
         <img class="ring ring--93 t-dark" src="../assets/img/7e3059c12759a1fb.svg" alt="">
         <img class="ring ring--150 t-light" src="../assets/img/06473c9afdb7aaa5.svg" alt="">
@@ -147,13 +212,13 @@
 
   <!-- What's in the award box -->
   <section class="section section--inset" aria-labelledby="h-box">
-    <h2 class="gala-head" id="h-box"><span class="gala-head__text">What's in the award box?</span></h2>
-    <a class="award-box" href="award-box.html">
+    <h2 class="gala-head" id="h-box"><span class="gala-head__text">What's in the Award box?</span></h2>
+    <a class="award-box" href="award-box.html" aria-label="Everything a winner takes home. See what's inside">
       <img class="award-box__img" src="../assets/img/award-box.jpg" alt="The CricHeroes award box">
       <span class="award-box__fade" aria-hidden="true"></span>
       <span class="award-box__caption">
-        <span class="header-s c-white">The award box</span>
-        <span class="label-m award-box__sub">Trophy, coin, cap, jersey and jacket</span>
+        <span class="header-s c-white">Everything a winner takes&nbsp;home</span>
+        <span class="label-m award-box__sub">Trophy, jersey, cap, toss coin and certificate. More than one award? A jacket and track pants&nbsp;too.</span>
       </span>
       <span class="fab-arrow fab-arrow--ring award-box__go">
         <img class="t-dark" src="../assets/img/a060ff31f48a358e.svg" alt="">
@@ -179,41 +244,30 @@
     <div class="dots" data-dots="films" aria-hidden="true"></div>
   </section>
 
-  <!-- Hear the winners -->
+  <!-- In their words: names from the content doc; awards and quotes are still to come -->
   <section class="section" aria-labelledby="h-words">
-    <h2 class="gala-head" id="h-words"><span class="gala-head__text">Hear the winners</span></h2>
+    <h2 class="gala-head" id="h-words"><span class="gala-head__text">In their words</span></h2>
     <div class="carousel" data-carousel="words">
       <figure class="card quote-card">
         <figcaption class="quote-card__person">
-          <img class="quote-card__avatar" src="../assets/img/33d90d0545a6fd2c.png" alt="">
+          <img class="quote-card__avatar quote-card__avatar--ring" src="../assets/img/7dbf07ec4da72ce0.png" alt="">
           <span class="quote-card__name">
-            <span class="label-l c-high">Amit Lalwani</span>
-            <span class="label-m c-yellow">Veteran all-rounder of 2024</span>
+            <span class="label-l c-high">Sattar Javid</span>
+            <span class="label-m c-yellow">Award of 2025 to be added</span>
           </span>
         </figcaption>
-        <blockquote class="label-m c-medium">Big thanks to Abhishek Desai and CricHeroes for this amazing app. As a passionate cricketer, I just wish it was around during my prime!</blockquote>
+        <blockquote class="label-m c-medium">Quote to come, in their own&nbsp;words.</blockquote>
         <span class="quote-card__mark title-m gold-text" aria-hidden="true">“</span>
       </figure>
       <figure class="card quote-card">
         <figcaption class="quote-card__person">
           <img class="quote-card__avatar quote-card__avatar--ring" src="../assets/img/7dbf07ec4da72ce0.png" alt="">
           <span class="quote-card__name">
-            <span class="label-l c-high">Nitesh Solanki</span>
-            <span class="label-m c-yellow">Veteran bowler of 2024</span>
+            <span class="label-l c-high">Bhuvi</span>
+            <span class="label-m c-yellow">Award of 2025 to be added</span>
           </span>
         </figcaption>
-        <blockquote class="label-m c-medium">Thanks for being there for those who are living their childhood dreams due to you guys. You guys are phenomenal. Keep it up.</blockquote>
-        <span class="quote-card__mark title-m gold-text" aria-hidden="true">“</span>
-      </figure>
-      <figure class="card quote-card">
-        <figcaption class="quote-card__person">
-          <img class="quote-card__avatar quote-card__avatar--ring" src="../assets/img/7dbf07ec4da72ce0.png" alt="">
-          <span class="quote-card__name">
-            <span class="label-l c-high">Radhika Pachahara</span>
-            <span class="label-m c-yellow">Best batter (Runner-up, 2024)</span>
-          </span>
-        </figcaption>
-        <blockquote class="label-m c-medium">Amazing platform for passionate cricketers for all age group at any juncture of life.</blockquote>
+        <blockquote class="label-m c-medium">Quote to come, in their own&nbsp;words.</blockquote>
         <span class="quote-card__mark title-m gold-text" aria-hidden="true">“</span>
       </figure>
     </div>
@@ -237,6 +291,17 @@
   </footer>
 </div>
 
+<script>
+  // Situation: ?state=before | voted | closed (default: voting open). Keeps only the tile and update card written for it.
+  (function () {
+    var state = (window.DESIGN && window.DESIGN.params.get('state')) || 'open';
+    if (!/^(before|open|voted|closed)$/.test(state)) state = 'open';
+    document.querySelectorAll('[data-when]').forEach(function (el) {
+      if (el.getAttribute('data-when').split(' ').indexOf(state) === -1) el.remove();
+    });
+    if (state === 'closed') document.querySelector('.quick-links').classList.add('quick-links--pair');
+  })();
+</script>
 <script src="../assets/js/carousel.js"></script>
 <script src="../assets/js/event.js"></script>
 </body>

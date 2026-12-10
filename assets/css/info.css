@@ -129,3 +129,13 @@
 .awards-logo img { position: absolute; left: -.68px; top: -8.837px; width: 105.361px; height: 99.923px; max-width: none; }
 .error-msg { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 32px 24px 0; text-align: center; }
 .error-msg .btn-gold { width: 168px; margin-top: 24px; }   /* 12 px spacer + 12 px gap in Figma */
+
+/* ---------- Latest update article (content doc, Dec 2026; not drawn in Figma) ---------- */
+.article { display: flex; flex-direction: column; gap: 20px; padding: 16px 16px 0; }
+.article__cover { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-12); border: 1px solid var(--gold-line); }
+.article__head { display: flex; flex-direction: column; gap: 8px; }
+.article__meta { display: flex; align-items: center; gap: 8px; margin: 0; }
+.article h2, .article h3, .article p { margin: 0; text-wrap: pretty; }
+.article__card { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.article__card ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--label-high); }
+.tag { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border: 1px solid var(--gold-line); border-radius: 999px; color: var(--yellow); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }

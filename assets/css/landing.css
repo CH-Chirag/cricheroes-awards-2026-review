@@ -79,3 +79,11 @@
 /* Winners out now banner (winners landing; feature from the 2025 build, not drawn in Figma) */
 .winners-out { display: flex; align-items: center; gap: 16px; padding: 20px; border-color: #71441f; }
 .winners-out__text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+
+/* ---------- Content doc update (Dec 2026): tags and dates on update cards, longer award box caption ---------- */
+.update-card__meta { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 0; }
+.tag { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border: 1px solid var(--gold-line); border-radius: 999px; color: var(--yellow); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }
+.update-card__text p { margin: 0; text-wrap: pretty; }
+.update-card__text h3 { margin: 0; text-wrap: balance; }
+.update-card > .btn-gold { margin-top: auto; }
+.award-box__caption { right: 76px; white-space: normal; text-wrap: pretty; }

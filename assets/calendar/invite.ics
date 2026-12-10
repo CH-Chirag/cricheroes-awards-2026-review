@@ -16,9 +16,9 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 DTSTAMP:20231229T061729Z
-UID:20270124-cricheroes-awards
-DTSTART;TZID=Asia/Kolkata:20270124T120000
-DTEND;TZID=Asia/Kolkata:20270124T123000
+UID:20270127-cricheroes-awards
+DTSTART;TZID=Asia/Kolkata:20270127T120000
+DTEND;TZID=Asia/Kolkata:20270127T123000
 SUMMARY:CricHeroes Awards 2026
 URL:https://cricheroes.com/awards
 DESCRIPTION:Celebrating cricket's unsung heroes!\n\nJoin us for CricHeroes Awards 2026 honouring grassroots cricketers & their community contributions.\n\nLearn more about the awards on https://cricheroes.com/awards.

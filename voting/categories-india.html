@@ -25,7 +25,7 @@
   <header class="app-bar">
     <button class="app-bar__back" type="button" data-back onclick="goBack()" aria-label="Back"><i></i></button>
     <h1 class="app-bar__title">Categories &amp; criteria</h1>
-    <button class="cc-share" type="button" data-share aria-label="Share" onclick="shareLink(&#x27;Explore CricHeroes Awards 2026 categories in India: Batter of the year, Centurion, Emerging batter, Veteran and Hall of fame.&#x27;, 'https://cricheroes.com/awards/categories/categories-india')"><i></i></button>
+    <button class="cc-share" type="button" data-share aria-label="Share" onclick="shareLink(&#x27;Explore CricHeroes Awards 2026 categories in India: Batter of the year, Most hundreds, Emerging batter, Veteran and Hall of fame.&#x27;, 'https://cricheroes.com/awards/categories/categories-india')"><i></i></button>
   </header>
 
   <h2 class="cc-region"><img class="sparkle" src="../assets/img/ae250fc817924941.svg" alt=""><span class="cc-region__name">India</span><img class="sparkle" src="../assets/img/ae250fc817924941.svg" alt=""></h2>
@@ -51,7 +51,7 @@
         <div class="cc-acc__panel" id="batting-1" role="region" aria-labelledby="batting-1-h" hidden><div class="crit"><h4>Tennis ball:</h4><ul><li>Most runs scored in 2026.*</li><li>Across two over slot categories (1-12, and 13+ overs).</li><li>Minimum 6 players per team.</li></ul><h4>Leather ball:</h4><ul><li>Most runs scored in 2026.*</li><li>10+ overs played on a full ground.</li></ul><h4>Box cricket:</h4><ul><li>Most runs scored in 2026 in Box/Turf tournament matches.*</li><li>Minimum 4 teams in the tournament classified as Box/Turf cricket.</li></ul><h4>General criteria:</h4><ul><li>Only verified players from completed, authentic limited-overs matches will be considered.</li><li>*In case of a tie on runs, batting average will be considered.</li></ul></div></div>
       </div>
       <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="batting-2" id="batting-2-h"><span>Centurion of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="batting-2" id="batting-2-h"><span>Most hundreds</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
         <div class="cc-acc__panel" id="batting-2" role="region" aria-labelledby="batting-2-h" hidden><div class="crit"><h4>Most centuries scored in 2026.*</h4><ul><li>6+ overs for tennis ball. 10+ overs for leather ball.</li></ul><h4>General criteria:</h4><ul><li>Only verified players from completed, authentic limited-overs matches will be considered.</li><li>*In case of a tie, batting average will be considered.</li></ul></div></div>
       </div>
       <div class="card cc-acc">
@@ -73,7 +73,7 @@
         <div class="cc-acc__panel" id="bowling-1" role="region" aria-labelledby="bowling-1-h" hidden><div class="crit"><h4>Tennis ball:</h4><ul><li>Most wickets taken in 2026.*</li><li>Across two over slot categories (1-12, and 13+ overs).</li><li>Minimum 6 players per team.</li></ul><h4>Leather ball:</h4><ul><li>Most wickets taken in 2026.*</li><li>10+ overs played on a full ground.</li></ul><h4>Box cricket:</h4><ul><li>Most wickets taken in 2026 in Box/Turf tournament matches.*</li><li>Minimum 4 teams in the tournament classified as Box/Turf cricket.</li></ul><h4>General criteria:</h4><ul><li>Only verified players from completed, authentic limited-overs matches will be considered.</li><li>*In case of a tie on wickets taken, bowling economy will be considered.</li></ul></div></div>
       </div>
       <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="bowling-2" id="bowling-2-h"><span>The fast and the furious</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="bowling-2" id="bowling-2-h"><span>Most five-wicket hauls</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
         <div class="cc-acc__panel" id="bowling-2" role="region" aria-labelledby="bowling-2-h" hidden><div class="crit"><h4>Most 5-wicket hauls taken in 2026.*</h4><ul><li>6+ overs for tennis ball and 10+ overs for leather ball matches.</li></ul><h4>General criteria:</h4><ul><li>Only verified players from completed, authentic limited-overs matches will be considered.</li><li>*In case of a tie on 5-wicket hauls, total wickets taken in 2026 will be considered.</li></ul></div></div>
       </div>
       <div class="card cc-acc">
@@ -138,6 +138,11 @@
       </div>
     </div>
     <div class="cc-list" role="tabpanel" id="list-all-rounder" aria-labelledby="tab-all-rounder" hidden>
+      <!-- New in 2026 (content doc). Placed under All-rounder because it counts runs, wickets and fielding; not drawn in Figma. -->
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="all-rounder-pod" id="all-rounder-pod-h"><span>Player of the Decade</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="all-rounder-pod" role="region" aria-labelledby="all-rounder-pod-h" hidden><div class="crit"><h4>Most Decade points from 2017 to 2026.</h4><ul><li>Two winners from India: one for tennis ball and one for leather ball.</li><li>Played on CricHeroes every season from 2017 to 2026, with 50+ matches in at least 8 of them.</li><li>Decade points: 1 per run, 20 per wicket (30 in leather ball), and 10 per catch, stumping or run-out.</li></ul><h4>General criteria:</h4><ul><li>Only verified players from completed, authentic matches will be considered.</li></ul></div></div>
+      </div>
       <div class="card cc-acc">
         <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="all-rounder-1" id="all-rounder-1-h"><span>All-rounder of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
         <div class="cc-acc__panel" id="all-rounder-1" role="region" aria-labelledby="all-rounder-1-h" hidden><div class="crit"><h4>Tennis ball:</h4><ul><li>Most MVP points in 2026.*</li><li>Across two over slot categories (1-12, and 13+ overs).</li><li>Minimum 6 players per team.</li></ul><h4>Leather ball:</h4><ul><li>Most MVP points in 2026.*</li><li>10+ overs played on a full ground.</li></ul><h4>Box cricket:</h4><ul><li>Most MVP points in 2026 in Box/Turf tournament matches.*</li><li>Minimum 4 teams in the tournament classified as Box/Turf cricket.</li></ul><h4>General criteria:</h4><ul><li>Only verified players from completed, authentic limited-overs matches will be considered.</li><li>*Must have both batted and bowled in the same match.</li></ul></div></div>
