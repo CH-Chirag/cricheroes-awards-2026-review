@@ -1,67 +1,173 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Awards 2026 screens</title>
 <style>
-body{font-family:"Ubuntu Sans",system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#111;line-height:1.5}
-table{border-collapse:collapse;width:100%;margin-bottom:32px}
-td,th{text-align:left;padding:8px 10px;border-bottom:1px solid #e5e5ea;font-size:14px}
-td:first-child{white-space:nowrap;color:#666;width:70px}
-a{color:#8a5a22;font-weight:600;text-decoration:none}
-code{background:#f2f2f7;padding:1px 5px;border-radius:4px}
+@font-face{font-family:"Ubuntu Sans";src:url("assets/fonts/UbuntuSans-VariableFont_wdth_wght.ttf") format("truetype");font-weight:100 800;font-display:swap}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Ubuntu Sans",system-ui,sans-serif;color:#14181f;background:#f2f3f5;font-size:14px;line-height:1.45;display:grid;grid-template-columns:340px 1fr;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #14181f;outline-offset:2px}
+
+/* left: screen list */
+.side{background:#fff;border-right:1px solid #e3e5e9;display:flex;flex-direction:column;min-height:0}
+.side__head{padding:20px 20px 12px}
+.side__head h1{font-size:18px;font-weight:700;margin:0 0 4px}
+.side__head p{margin:0;color:#5b6472;font-size:13px}
+.search{margin:12px 20px 8px;height:40px;border:1px solid #d5d8de;border-radius:8px;padding:0 12px;font:inherit;font-size:16px;width:calc(100% - 40px);background:#fff}
+.list{overflow-y:auto;flex:1;padding:0 8px 16px}
+.group{font-size:12px;font-weight:700;color:#5b6472;padding:16px 12px 6px;position:sticky;top:0;background:#fff;z-index:1}
+.item{display:grid;grid-template-columns:58px 1fr;gap:8px;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:8px;min-height:44px;align-items:center}
+.item:hover{background:#f2f3f5}
+.item[aria-current="true"]{background:#14181f;color:#fff}
+.item__id{font-size:12px;color:#5b6472;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item[aria-current="true"] .item__id{color:#c9ced6}
+.item__name{font-weight:500}
+.empty{padding:16px 12px;color:#5b6472}
+
+/* right: preview */
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 20px;background:#fff;border-bottom:1px solid #e3e5e9}
+.bar__title{flex:1;min-width:160px}
+.bar__title b{display:block;font-size:15px;font-weight:700}
+.bar__title span{color:#5b6472;font-size:12px}
+.seg{display:inline-flex;background:#f2f3f5;border-radius:8px;padding:3px}
+.seg button{border:0;background:none;height:38px;padding:0 12px;border-radius:6px;font-weight:500;color:#5b6472}
+.seg button[aria-pressed="true"]{background:#fff;color:#14181f;box-shadow:0 1px 2px rgba(20,24,31,.16)}
+.btn{height:44px;padding:0 14px;border-radius:8px;border:1px solid #d5d8de;background:#fff;font-weight:500;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.btn:hover{background:#f2f3f5}
+.btn[disabled]{opacity:.4;cursor:default}
+.stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-start;gap:24px;padding:20px;overflow:auto}
+.phone{flex:none;display:flex;flex-direction:column;gap:8px;height:100%;max-height:900px}
+.phone__label{font-size:12px;font-weight:700;color:#5b6472;text-align:center}
+.phone iframe{flex:1;min-height:0;border:0;border-radius:20px;background:#000;box-shadow:0 0 0 8px #14181f,0 12px 32px rgba(20,24,31,.2);margin:8px;display:block}
+.pick{display:none}
+
+@media (max-width:839px){
+  body{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .side{border-right:0;border-bottom:1px solid #e3e5e9}
+  .side__head{padding:12px 16px 8px}
+  .side__head p,.search,.list{display:none}
+  .pick{display:block;margin:0 16px 12px;height:44px;border:1px solid #d5d8de;border-radius:8px;padding:0 12px;font:inherit;font-size:16px;background:#fff;width:calc(100% - 32px)}
+  .bar{padding:8px 16px;gap:8px}
+  .bar__title,#both{display:none}
+  .stage{padding:12px}
+  .phone iframe{box-shadow:0 0 0 4px #14181f;border-radius:12px;margin:4px}
+}
 </style>
-<h1>Awards 2026 screens</h1>
-<p>Built from the final Figma design on the 2025 screens framework. The awards year is 2026 throughout. Open on a phone-width window. People, stats and photos are dummy. Buttons that call the server or the app show a design note instead.</p>
-<p>Add to any link: <code>theme=light</code> for the light theme, <code>platform=android</code> or <code>platform=ios</code> for the in-app view.</p>
-<h2>Phase 1 · Voting open</h2>
-<table><tr><th>ID</th><th>Screen</th><th colspan="2">Open</th></tr>
-<tr><td>V01.1</td><td>Landing, voting open</td><td><a href="voting/landing.html">Dark</a></td><td><a href="voting/landing.html?theme=light">Light</a></td></tr>
-<tr><td>V01.2</td><td>Back tapped inside the app</td><td><a href="voting/landing.html?platform=android&amp;event=back">Dark</a></td><td><a href="voting/landing.html?platform=android&amp;event=back&amp;theme=light">Light</a></td></tr>
-<tr><td>V02.1</td><td>Popularity Awards, categories</td><td><a href="voting/popularity-categories.html">Dark</a></td><td><a href="voting/popularity-categories.html?theme=light">Light</a></td></tr>
-<tr><td>V03.1</td><td>Nominees, logged out</td><td><a href="voting/nominees-guest.html">Dark</a></td><td><a href="voting/nominees-guest.html?theme=light">Light</a></td></tr>
-<tr><td>V03.2</td><td>Vote now tapped while logged out</td><td><a href="voting/nominees-guest.html?event=login">Dark</a></td><td><a href="voting/nominees-guest.html?event=login&amp;theme=light">Light</a></td></tr>
-<tr><td>V04.1</td><td>Nominees, logged in, not voted</td><td><a href="voting/nominees-logged-in.html">Dark</a></td><td><a href="voting/nominees-logged-in.html?theme=light">Light</a></td></tr>
-<tr><td>V04.2–3</td><td>Vote tapped: loader, then vote registered</td><td><a href="voting/nominees-logged-in.html?event=vote">Dark</a></td><td><a href="voting/nominees-logged-in.html?event=vote&amp;theme=light">Light</a></td></tr>
-<tr><td>V04.4</td><td>Already voted modal</td><td><a href="voting/nominees-logged-in.html?event=vote&amp;vote=already">Dark</a></td><td><a href="voting/nominees-logged-in.html?event=vote&amp;vote=already&amp;theme=light">Light</a></td></tr>
-<tr><td>V04.5</td><td>Voting closed modal</td><td><a href="voting/nominees-logged-in.html?event=vote&amp;vote=closed">Dark</a></td><td><a href="voting/nominees-logged-in.html?event=vote&amp;vote=closed&amp;theme=light">Light</a></td></tr>
-<tr><td>V05.1</td><td>Nominees, already voted (results)</td><td><a href="voting/nominees-voted.html">Dark</a></td><td><a href="voting/nominees-voted.html?theme=light">Light</a></td></tr>
-<tr><td>V06.1</td><td>Share your vote</td><td><a href="voting/share.html">Dark</a></td><td><a href="voting/share.html?theme=light">Light</a></td></tr>
-<tr><td>V06.2</td><td>Share your vote tapped</td><td><a href="voting/share.html?event=share">Dark</a></td><td><a href="voting/share.html?event=share&amp;theme=light">Light</a></td></tr>
-<tr><td>V07.1</td><td>Past winners</td><td><a href="voting/winners-regions.html">Dark</a></td><td><a href="voting/winners-regions.html?theme=light">Light</a></td></tr>
-<tr><td>V08.1</td><td>Categories & criteria, regions</td><td><a href="voting/categories.html">Dark</a></td><td><a href="voting/categories.html?theme=light">Light</a></td></tr>
-<tr><td>V09.1</td><td>India, Popularity tab</td><td><a href="voting/categories-india.html">Dark</a></td><td><a href="voting/categories-india.html?theme=light">Light</a></td></tr>
-<tr><td>V09.2</td><td>Region filter open</td><td><a href="voting/categories-india.html?event=region-drawer">Dark</a></td><td><a href="voting/categories-india.html?event=region-drawer&amp;theme=light">Light</a></td></tr>
-<tr><td>V09.3</td><td>Middle East, Batting tab</td><td><a href="voting/categories-middle-east.html">Dark</a></td><td><a href="voting/categories-middle-east.html?theme=light">Light</a></td></tr>
-<tr><td>V09.4</td><td>Americas & Australia, Batting tab</td><td><a href="voting/categories-aus-us.html">Dark</a></td><td><a href="voting/categories-aus-us.html?theme=light">Light</a></td></tr>
-<tr><td>extra</td><td>Category row open (not drawn in Figma)</td><td><a href="voting/categories-india.html?event=expand">Dark</a></td><td><a href="voting/categories-india.html?event=expand&amp;theme=light">Light</a></td></tr>
-<tr><td>V10.1</td><td>Selection criteria</td><td><a href="voting/selection-criteria.html">Dark</a></td><td><a href="voting/selection-criteria.html?theme=light">Light</a></td></tr>
-<tr><td>V11.1</td><td>Know more, FAQs</td><td><a href="voting/know-more.html">Dark</a></td><td><a href="voting/know-more.html?theme=light">Light</a></td></tr>
-<tr><td>extra</td><td>FAQ answer open (not drawn in Figma)</td><td><a href="voting/know-more.html?event=open">Dark</a></td><td><a href="voting/know-more.html?event=open&amp;theme=light">Light</a></td></tr>
-<tr><td>V12.1</td><td>Award box</td><td><a href="voting/award-box.html">Dark</a></td><td><a href="voting/award-box.html?theme=light">Light</a></td></tr>
-<tr><td>V13.1</td><td>Error</td><td><a href="voting/error.html">Dark</a></td><td><a href="voting/error.html?theme=light">Light</a></td></tr>
-</table>
-<h2>Phase 2 · Winners announced</h2>
-<table><tr><th>ID</th><th>Screen</th><th colspan="2">Open</th></tr>
-<tr><td>W01.1</td><td>Landing, winners out</td><td><a href="winners/landing.html">Dark</a></td><td><a href="winners/landing.html?theme=light">Light</a></td></tr>
-<tr><td>W02.1</td><td>Popularity Awards, categories</td><td><a href="winners/popularity-categories.html">Dark</a></td><td><a href="winners/popularity-categories.html?theme=light">Light</a></td></tr>
-<tr><td>W03.1</td><td>Nominees, voting closed</td><td><a href="winners/nominees-closed.html">Dark</a></td><td><a href="winners/nominees-closed.html?theme=light">Light</a></td></tr>
-<tr><td>W04.1</td><td>Past winners, 2025 regions</td><td><a href="winners/winners-regions.html">Dark</a></td><td><a href="winners/winners-regions.html?theme=light">Light</a></td></tr>
-<tr><td>W05.1</td><td>Winners, India, Popularity tab</td><td><a href="winners/winners-in.html">Dark</a></td><td><a href="winners/winners-in.html?theme=light">Light</a></td></tr>
-<tr><td>W05.2</td><td>Batting tab tapped</td><td><a href="winners/winners-in.html?event=tab">Dark</a></td><td><a href="winners/winners-in.html?event=tab&amp;theme=light">Light</a></td></tr>
-<tr><td>W05.3</td><td>Shared winner link</td><td><a href="winners/winners-in.html?tab=batting&amp;award=batting-batter-leather-5011">Dark</a></td><td><a href="winners/winners-in.html?tab=batting&amp;award=batting-batter-leather-5011&amp;theme=light">Light</a></td></tr>
-<tr><td>W05.4</td><td>Winner card tapped: modal</td><td><a href="winners/winners-in.html?event=winner-modal">Dark</a></td><td><a href="winners/winners-in.html?event=winner-modal&amp;theme=light">Light</a></td></tr>
-<tr><td>W05.5</td><td>Share tapped in the modal</td><td><a href="winners/winners-in.html?event=winner-share">Dark</a></td><td><a href="winners/winners-in.html?event=winner-share&amp;theme=light">Light</a></td></tr>
-<tr><td>W05.6</td><td>Profile tapped in the modal, inside the app</td><td><a href="winners/winners-in.html?event=winner-profile&amp;platform=android">Dark</a></td><td><a href="winners/winners-in.html?event=winner-profile&amp;platform=android&amp;theme=light">Light</a></td></tr>
-<tr><td>W05.7</td><td>Region filter open</td><td><a href="winners/winners-in.html?event=region-drawer">Dark</a></td><td><a href="winners/winners-in.html?event=region-drawer&amp;theme=light">Light</a></td></tr>
-<tr><td>W06.1</td><td>Winners, Middle East</td><td><a href="winners/winners-me.html">Dark</a></td><td><a href="winners/winners-me.html?theme=light">Light</a></td></tr>
-<tr><td>W06.2</td><td>Winners, Americas & Australia</td><td><a href="winners/winners-ana.html">Dark</a></td><td><a href="winners/winners-ana.html?theme=light">Light</a></td></tr>
-<tr><td>W06.3</td><td>Winners, all regions</td><td><a href="winners/winners-all.html">Dark</a></td><td><a href="winners/winners-all.html?theme=light">Light</a></td></tr>
-<tr><td>W07.1</td><td>Categories & criteria, regions</td><td><a href="winners/categories.html">Dark</a></td><td><a href="winners/categories.html?theme=light">Light</a></td></tr>
-<tr><td>W08.1</td><td>India, Popularity tab</td><td><a href="winners/categories-india.html">Dark</a></td><td><a href="winners/categories-india.html?theme=light">Light</a></td></tr>
-<tr><td>W08.2</td><td>Middle East, Batting tab</td><td><a href="winners/categories-middle-east.html">Dark</a></td><td><a href="winners/categories-middle-east.html?theme=light">Light</a></td></tr>
-<tr><td>W08.3</td><td>Americas & Australia, Batting tab</td><td><a href="winners/categories-aus-us.html">Dark</a></td><td><a href="winners/categories-aus-us.html?theme=light">Light</a></td></tr>
-<tr><td>W09.1</td><td>Selection criteria</td><td><a href="winners/selection-criteria.html">Dark</a></td><td><a href="winners/selection-criteria.html?theme=light">Light</a></td></tr>
-<tr><td>W10.1</td><td>Know more, FAQs</td><td><a href="winners/know-more.html">Dark</a></td><td><a href="winners/know-more.html?theme=light">Light</a></td></tr>
-<tr><td>W11.1</td><td>Award box</td><td><a href="winners/award-box.html">Dark</a></td><td><a href="winners/award-box.html?theme=light">Light</a></td></tr>
-<tr><td>W12.1</td><td>Error</td><td><a href="winners/error.html">Dark</a></td><td><a href="winners/error.html?theme=light">Light</a></td></tr>
-</table>
+</head>
+<body>
+<aside class="side">
+  <div class="side__head">
+    <h1>Awards 2026 screens</h1>
+    <p>Pick a screen on the left to see it on the right. People, stats and photos are dummy. Buttons that call the server or the app show a design note.</p>
+  </div>
+  <input class="search" id="search" type="search" placeholder="Search screens" aria-label="Search screens">
+  <select class="pick" id="pick" aria-label="Screen"></select>
+  <nav class="list" id="list" aria-label="Screens"></nav>
+</aside>
+<main class="main">
+  <div class="bar">
+    <div class="bar__title"><b id="t-name"></b><span id="t-meta"></span></div>
+    <div class="seg" role="group" aria-label="Theme">
+      <button data-theme="dark">Dark</button><button data-theme="light">Light</button><button data-theme="both" id="both">Both</button>
+    </div>
+    <div class="seg" role="group" aria-label="Width">
+      <button data-w="360">360</button><button data-w="414">414</button>
+    </div>
+    <button class="btn" id="prev" aria-label="Previous screen">←</button>
+    <button class="btn" id="next" aria-label="Next screen">→</button>
+    <button class="btn" id="reload">Restart</button>
+    <a class="btn" id="open" target="_blank" rel="noopener">Open in new tab</a>
+  </div>
+  <div class="stage" id="stage"></div>
+</main>
+<script>
+var GROUPS = [{"title": "Phase 1 · Voting open", "rows": [{"id": "V01.1", "name": "Landing, voting open", "url": "voting/landing.html"}, {"id": "V01.2", "name": "Back tapped inside the app", "url": "voting/landing.html?platform=android&event=back"}, {"id": "V02.1", "name": "Popularity Awards, categories", "url": "voting/popularity-categories.html"}, {"id": "V03.1", "name": "Nominees, logged out", "url": "voting/nominees-guest.html"}, {"id": "V03.2", "name": "Vote now tapped while logged out", "url": "voting/nominees-guest.html?event=login"}, {"id": "V04.1", "name": "Nominees, logged in, not voted", "url": "voting/nominees-logged-in.html"}, {"id": "V04.2–3", "name": "Vote tapped: loader, then vote registered", "url": "voting/nominees-logged-in.html?event=vote"}, {"id": "V04.4", "name": "Already voted modal", "url": "voting/nominees-logged-in.html?event=vote&vote=already"}, {"id": "V04.5", "name": "Voting closed modal", "url": "voting/nominees-logged-in.html?event=vote&vote=closed"}, {"id": "V05.1", "name": "Nominees, already voted (results)", "url": "voting/nominees-voted.html"}, {"id": "V06.1", "name": "Share your vote", "url": "voting/share.html"}, {"id": "V06.2", "name": "Share your vote tapped", "url": "voting/share.html?event=share"}, {"id": "V07.1", "name": "Past winners", "url": "voting/winners-regions.html"}, {"id": "V08.1", "name": "Categories & criteria, regions", "url": "voting/categories.html"}, {"id": "V09.1", "name": "India, Popularity tab", "url": "voting/categories-india.html"}, {"id": "V09.2", "name": "Region filter open", "url": "voting/categories-india.html?event=region-drawer"}, {"id": "V09.3", "name": "Middle East, Batting tab", "url": "voting/categories-middle-east.html"}, {"id": "V09.4", "name": "Americas & Australia, Batting tab", "url": "voting/categories-aus-us.html"}, {"id": "extra", "name": "Category row open (not drawn in Figma)", "url": "voting/categories-india.html?event=expand"}, {"id": "V10.1", "name": "Selection criteria", "url": "voting/selection-criteria.html"}, {"id": "V11.1", "name": "Know more, FAQs", "url": "voting/know-more.html"}, {"id": "extra", "name": "FAQ answer open (not drawn in Figma)", "url": "voting/know-more.html?event=open"}, {"id": "V12.1", "name": "Award box", "url": "voting/award-box.html"}, {"id": "V13.1", "name": "Error", "url": "voting/error.html"}]}, {"title": "Phase 2 · Winners announced", "rows": [{"id": "W01.1", "name": "Landing, winners out", "url": "winners/landing.html"}, {"id": "W02.1", "name": "Popularity Awards, categories", "url": "winners/popularity-categories.html"}, {"id": "W03.1", "name": "Nominees, voting closed", "url": "winners/nominees-closed.html"}, {"id": "W04.1", "name": "Past winners, 2025 regions", "url": "winners/winners-regions.html"}, {"id": "W05.1", "name": "Winners, India, Popularity tab", "url": "winners/winners-in.html"}, {"id": "W05.2", "name": "Batting tab tapped", "url": "winners/winners-in.html?event=tab"}, {"id": "W05.3", "name": "Shared winner link", "url": "winners/winners-in.html?tab=batting&award=batting-batter-leather-5011"}, {"id": "W05.4", "name": "Winner card tapped: modal", "url": "winners/winners-in.html?event=winner-modal"}, {"id": "W05.5", "name": "Share tapped in the modal", "url": "winners/winners-in.html?event=winner-share"}, {"id": "W05.6", "name": "Profile tapped in the modal, inside the app", "url": "winners/winners-in.html?event=winner-profile&platform=android"}, {"id": "W05.7", "name": "Region filter open", "url": "winners/winners-in.html?event=region-drawer"}, {"id": "W06.1", "name": "Winners, Middle East", "url": "winners/winners-me.html"}, {"id": "W06.2", "name": "Winners, Americas & Australia", "url": "winners/winners-ana.html"}, {"id": "W06.3", "name": "Winners, all regions", "url": "winners/winners-all.html"}, {"id": "W07.1", "name": "Categories & criteria, regions", "url": "winners/categories.html"}, {"id": "W08.1", "name": "India, Popularity tab", "url": "winners/categories-india.html"}, {"id": "W08.2", "name": "Middle East, Batting tab", "url": "winners/categories-middle-east.html"}, {"id": "W08.3", "name": "Americas & Australia, Batting tab", "url": "winners/categories-aus-us.html"}, {"id": "W09.1", "name": "Selection criteria", "url": "winners/selection-criteria.html"}, {"id": "W10.1", "name": "Know more, FAQs", "url": "winners/know-more.html"}, {"id": "W11.1", "name": "Award box", "url": "winners/award-box.html"}, {"id": "W12.1", "name": "Error", "url": "winners/error.html"}]}];
+var SCREENS = [];
+GROUPS.forEach(function (g) { g.rows.forEach(function (r) { r.group = g.title; SCREENS.push(r); }); });
+
+var state = { i: 0, theme: 'dark', w: 360 };
+try { var saved = JSON.parse(localStorage.getItem('awards26-board') || '{}'); if (saved.theme) state.theme = saved.theme; if (saved.w) state.w = saved.w; } catch (e) {}
+var fromHash = SCREENS.findIndex(function (r) { return '#' + r.id === decodeURIComponent(location.hash); });
+if (fromHash > -1) state.i = fromHash;
+if (window.innerWidth < 840 && state.theme === 'both') state.theme = 'dark';
+
+var list = document.getElementById('list'), pick = document.getElementById('pick'), stage = document.getElementById('stage');
+
+function urlFor(r, theme) { return r.url + (theme === 'light' ? (r.url.indexOf('?') > -1 ? '&' : '?') + 'theme=light' : ''); }
+
+function buildList(q) {
+  list.innerHTML = '';
+  var shown = 0;
+  GROUPS.forEach(function (g) {
+    var rows = g.rows.filter(function (r) { return !q || (r.id + ' ' + r.name).toLowerCase().indexOf(q) > -1; });
+    if (!rows.length) return;
+    var h = document.createElement('div'); h.className = 'group'; h.textContent = g.title; list.appendChild(h);
+    rows.forEach(function (r) {
+      var b = document.createElement('button'); b.className = 'item'; b.dataset.i = SCREENS.indexOf(r);
+      b.innerHTML = '<span class="item__id"></span><span class="item__name"></span>';
+      b.children[0].textContent = r.id; b.children[1].textContent = r.name;
+      b.onclick = function () { go(+b.dataset.i); };
+      list.appendChild(b); shown++;
+    });
+  });
+  if (!shown) { var e = document.createElement('p'); e.className = 'empty'; e.textContent = 'No screen matches. Try another word.'; list.appendChild(e); }
+  mark();
+}
+GROUPS.forEach(function (g) {
+  var og = document.createElement('optgroup'); og.label = g.title;
+  g.rows.forEach(function (r) { var o = document.createElement('option'); o.value = SCREENS.indexOf(r); o.textContent = r.id + ' · ' + r.name; og.appendChild(o); });
+  pick.appendChild(og);
+});
+
+function mark() {
+  list.querySelectorAll('.item').forEach(function (b) { b.setAttribute('aria-current', +b.dataset.i === state.i ? 'true' : 'false'); });
+  var cur = list.querySelector('.item[aria-current="true"]'); if (cur) cur.scrollIntoView({ block: 'nearest' });
+  pick.value = state.i;
+}
+
+function render() {
+  var r = SCREENS[state.i];
+  document.getElementById('t-name').textContent = r.id + ' · ' + r.name;
+  document.getElementById('t-meta').textContent = r.group + ' · ' + (state.i + 1) + ' of ' + SCREENS.length;
+  var themes = state.theme === 'both' ? ['dark', 'light'] : [state.theme];
+  stage.innerHTML = '';
+  themes.forEach(function (t) {
+    var p = document.createElement('div'); p.className = 'phone';
+    if (themes.length > 1) { var l = document.createElement('div'); l.className = 'phone__label'; l.textContent = t === 'dark' ? 'Dark' : 'Light'; p.appendChild(l); }
+    var f = document.createElement('iframe'); f.title = r.name + ', ' + t; f.src = urlFor(r, t);
+    f.style.width = (window.innerWidth < 840 ? Math.min(state.w, window.innerWidth - 32) : state.w) + 'px';
+    f.onload = function () { try { var st = f.contentDocument.createElement('style'); st.textContent = 'html{scrollbar-width:none}'; f.contentDocument.head.appendChild(st); } catch (e) {} };
+    p.appendChild(f); stage.appendChild(p);
+  });
+  document.getElementById('open').href = urlFor(r, themes[0]);
+  document.getElementById('prev').disabled = state.i === 0;
+  document.getElementById('next').disabled = state.i === SCREENS.length - 1;
+  document.querySelectorAll('[data-theme]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.theme === state.theme); });
+  document.querySelectorAll('[data-w]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.w === state.w); });
+  mark();
+  history.replaceState(null, '', '#' + encodeURIComponent(r.id));
+  try { localStorage.setItem('awards26-board', JSON.stringify({ theme: state.theme, w: state.w })); } catch (e) {}
+}
+function go(i) { if (i < 0 || i >= SCREENS.length) return; state.i = i; render(); }
+
+document.querySelectorAll('[data-theme]').forEach(function (b) { b.onclick = function () { state.theme = b.dataset.theme; render(); }; });
+document.querySelectorAll('[data-w]').forEach(function (b) { b.onclick = function () { state.w = +b.dataset.w; render(); }; });
+document.getElementById('prev').onclick = function () { go(state.i - 1); };
+document.getElementById('next').onclick = function () { go(state.i + 1); };
+document.getElementById('reload').onclick = render;
+pick.onchange = function () { go(+pick.value); };
+document.getElementById('search').oninput = function (e) { buildList(e.target.value.trim().toLowerCase()); };
+document.addEventListener('keydown', function (e) {
+  if (e.target.matches('input,select')) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); go(state.i + 1); }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); go(state.i - 1); }
+});
+buildList(''); render();
+</script>
+</body>
 </html>
