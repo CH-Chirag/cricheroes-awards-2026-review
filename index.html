@@ -98,7 +98,9 @@ if (window.innerWidth < 840 && state.theme === 'both') state.theme = 'dark';
 
 var list = document.getElementById('list'), pick = document.getElementById('pick'), stage = document.getElementById('stage');
 
-function urlFor(r, theme) { return r.url + (theme === 'light' ? (r.url.indexOf('?') > -1 ? '&' : '?') + 'theme=light' : ''); }
+// BUILD goes on every preview address so a browser never shows an older saved copy of a page.
+var BUILD = '12101830';
+function urlFor(r, theme) { return r.url + (r.url.indexOf('?') > -1 ? '&' : '?') + (theme === 'light' ? 'theme=light&' : '') + 'v=' + BUILD; }
 
 function buildList(q) {
   list.innerHTML = '';

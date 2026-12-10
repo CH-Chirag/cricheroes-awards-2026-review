@@ -26,6 +26,7 @@
     var url = new URL(href, window.location.href);
     if (theme !== 'dark' && !url.searchParams.has('theme')) url.searchParams.set('theme', theme);
     if (platform !== 'web' && !url.searchParams.has('platform')) url.searchParams.set('platform', platform);
+    if (params.get('v') && !url.searchParams.has('v')) url.searchParams.set('v', params.get('v'));   // review board's build stamp
     link.setAttribute('href', url.pathname.split('/').pop() + url.search + url.hash);
   }, true);
 
@@ -35,6 +36,7 @@
     var keep = new URLSearchParams();
     if (theme !== 'dark') keep.set('theme', theme);
     if (platform !== 'web') keep.set('platform', platform);
+    if (params.get('v')) keep.set('v', params.get('v'));
     window.location.href = file + (keep.toString() ? '?' + keep.toString() : '');
   };
 
