@@ -141,6 +141,7 @@ function render() {
     if (themes.length > 1) { var l = document.createElement('div'); l.className = 'phone__label'; l.textContent = t === 'dark' ? 'Dark' : 'Light'; p.appendChild(l); }
     var f = document.createElement('iframe'); f.title = r.name + ', ' + t; f.src = urlFor(r, t);
     f.style.width = (window.innerWidth < 840 ? Math.min(state.w, window.innerWidth - 32) : state.w) + 'px';
+    f.addEventListener('load', function () { link(f); });
     f.onload = function () { try { var st = f.contentDocument.createElement('style'); st.textContent = 'html{scrollbar-width:none}'; f.contentDocument.head.appendChild(st); } catch (e) {} };
     p.appendChild(f); stage.appendChild(p);
   });
@@ -152,6 +153,49 @@ function render() {
   mark();
   history.replaceState(null, '', '#' + encodeURIComponent(r.id));
   try { localStorage.setItem('awards26-board', JSON.stringify({ theme: state.theme, w: state.w })); } catch (e) {}
+}
+/* Both view: what you do in one preview is repeated in the other */
+function pathOf(el, doc) {
+  var p = [];
+  while (el && el !== doc.documentElement) { var par = el.parentNode; if (!par) return null; p.unshift(Array.prototype.indexOf.call(par.children, el)); el = par; }
+  return p;
+}
+function resolve(p, doc) {
+  var el = doc.documentElement;
+  for (var k = 0; k < p.length && el; k++) el = el.children[p[k]];
+  return el;
+}
+function others(f) { return Array.prototype.filter.call(stage.querySelectorAll('iframe'), function (x) { return x !== f; }); }
+function link(f) {
+  var doc, win;
+  try { doc = f.contentDocument; win = f.contentWindow; } catch (e) { return; }
+  if (!doc) return;
+  doc.addEventListener('click', function (e) {
+    if (!e.isTrusted) return;
+    var p = pathOf(e.target, doc); if (!p) return;
+    others(f).forEach(function (o) {
+      try { var el = resolve(p, o.contentDocument); if (el) el.dispatchEvent(new o.contentWindow.MouseEvent('click', { bubbles: true, cancelable: true, view: o.contentWindow })); } catch (err) {}
+    });
+  }, true);
+  doc.addEventListener('scroll', function (e) {
+    if (f._lock > Date.now()) { f._lock = Date.now() + 200; return; }
+    var isDoc = e.target === doc, src = isDoc ? doc.scrollingElement : e.target, p = isDoc ? null : pathOf(e.target, doc);
+    others(f).forEach(function (o) {
+      try {
+        var el = isDoc ? o.contentDocument.scrollingElement : resolve(p, o.contentDocument);
+        if (!el) return;
+        o._lock = Date.now() + 200;
+        el.scrollTo({ top: src.scrollTop, left: src.scrollLeft, behavior: 'instant' });
+      } catch (err) {}
+    });
+  }, true);
+  doc.addEventListener('input', function (e) {
+    if (!e.isTrusted) return;
+    var p = pathOf(e.target, doc); if (!p) return;
+    others(f).forEach(function (o) {
+      try { var el = resolve(p, o.contentDocument); if (!el) return; el.value = e.target.value; if ('checked' in e.target) el.checked = e.target.checked; el.dispatchEvent(new o.contentWindow.Event('input', { bubbles: true })); } catch (err) {}
+    });
+  }, true);
 }
 function go(i) { if (i < 0 || i >= SCREENS.length) return; state.i = i; render(); }
 
