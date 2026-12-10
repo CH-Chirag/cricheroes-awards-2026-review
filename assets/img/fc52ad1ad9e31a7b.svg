@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="150" height="150" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="Corner ring" cx="75" cy="75" r="74.5" stroke="url(#paint0_linear_0_254)" stroke-opacity="0.18"/>
+<defs>
+<linearGradient id="paint0_linear_0_254" x1="0" y1="75" x2="150" y2="75" gradientUnits="userSpaceOnUse">
+<stop stop-color="#71441F"/>
+<stop offset="0.25" stop-color="#B28960"/>
+<stop offset="0.5" stop-color="#CB8E40"/>
+<stop offset="0.75" stop-color="#B28960"/>
+<stop offset="1" stop-color="#71441F"/>
+</linearGradient>
+</defs>
+</svg>

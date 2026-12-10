@@ -1,0 +1,81 @@
+/* Landing (V01 / W01). Figma: Hero, Quick links, latest_updates, What's in the award box,
+   Watch the films, In their words, Have a question, bottom_mage 1. */
+
+/* Hero: pt 24 · px 24 · pb 40, column centred, fixed spacers from Figma */
+.hero { display: flex; flex-direction: column; align-items: center; padding: 24px 24px 40px; text-align: center; }
+.awards-logo {                   /* gradient image masked by the 2025 awards mark (104 × 90.4) */
+  position: relative; width: 104px; height: 90.407px; overflow: hidden;
+  -webkit-mask: url("../img/231a98abd559d3f5.svg") 0 0 / 104px 90.407px no-repeat;
+  mask: url("../img/231a98abd559d3f5.svg") 0 0 / 104px 90.407px no-repeat;
+}
+.awards-logo img { position: absolute; left: -.68px; top: -8.837px; width: 105.361px; height: 99.923px; max-width: none; }
+.hero .eyebrow { margin-top: 36px; }
+.hero__title { margin-top: 8px; white-space: nowrap; }
+.hero__text { margin-top: 16px; width: 100%; text-wrap: balance; }
+.hero__cta { margin-top: 28px; width: 168px; }
+
+/* Quick links: one wide tile, then two half tiles (158 × 186) */
+.quick-links { display: flex; flex-wrap: wrap; gap: 12px; padding: 0 16px 8px; }
+.tile { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; width: calc(50% - 6px); min-height: 186px; }
+.tile--wide { width: 100%; min-height: 0; }
+.tile__text { display: flex; flex-direction: column; gap: 4px; width: 100%; flex: 1 0 auto; }
+.tile--wide .tile__text { flex: none; }
+.tile .link-gold { margin-top: auto; }
+.tile__text > * { display: block; }
+
+/* Latest updates: 328 wide cards, padding 20, gap 20 */
+.update-card { width: calc(100% - 32px); max-width: 382px; padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+.update-card__image { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-12); background: var(--label-medium); }
+.update-card__text { display: flex; flex-direction: column; gap: 8px; text-align: center; }
+
+/* Award box: 328 square, photo + fades, caption bottom left, arrow bottom right */
+.award-box { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-16); border: 1px solid var(--gold-line); overflow: hidden; }
+.award-box__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.award-box::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 11, 11, 0) 35.976%, #0b0b0b 100%); z-index: 1; }
+.award-box__fade { position: absolute; left: -1px; right: 0; bottom: 0; height: 160px; background: linear-gradient(180deg, rgba(11, 11, 11, 0), rgba(11, 11, 11, .92)); z-index: 1; }
+.award-box__caption { position: absolute; left: 19px; bottom: 20px; display: flex; flex-direction: column; gap: 4px; z-index: 2; white-space: nowrap; }
+.award-box__sub { color: var(--label-medium); }
+[data-theme="light"] .award-box__sub { color: var(--white); }
+.award-box__go { position: absolute; right: 16px; bottom: 20px; z-index: 2; }
+
+/* Films: 296 × 167 thumbnails, radius 12 */
+.video-card { width: 296px; border-radius: var(--r-12); }
+.video-card img { width: 296px; height: 167px; }
+
+/* Hear the winners: quote cards */
+.quote-card { margin: 0; width: calc(100% - 32px); max-width: 382px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.quote-card__person { display: flex; align-items: center; gap: 12px; }
+.quote-card__avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; }
+.quote-card__avatar--ring { border: 1.5px solid #71441f; }
+.quote-card__name { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.quote-card blockquote { margin: 0; }
+.quote-card__mark { position: absolute; right: 20px; top: 11px; line-height: normal; }
+
+/* Have a question */
+.question { align-items: stretch; }
+.question__card { display: flex; align-items: center; gap: 16px; padding: 16px 20px; }
+.question__card > span:first-child { flex: 1; min-width: 0; }
+
+/* Sign-off image, full width (360 × 241) */
+.sign-off img { width: 100%; height: auto; }
+
+/* Winners landing: two equal tiles side by side */
+.quick-links--pair .tile { flex: 1 0 0; min-width: 0; }
+
+/* Countdown + add to calendar (feature from the 2025 build; not drawn in Figma, composed from the existing card, label and number styles) */
+.event { padding: 0 16px 20px; }
+.event__card { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 20px; text-align: center; }
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.countdown[hidden] { display: none; }
+.countdown li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px; border-radius: var(--r-12); background: var(--bg); border: 1px solid var(--label-low); }
+.countdown__num { font-size: 28px; font-weight: 500; font-variant-numeric: tabular-nums; background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.btn-outline {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 12px 24px;
+  border: 1px solid #71441f; border-radius: var(--r-pill);
+  font-size: 12px; font-weight: 700; color: var(--yellow); text-align: center;
+}
+.btn-outline:active { filter: brightness(.92); }
+
+/* Winners out now banner (winners landing; feature from the 2025 build, not drawn in Figma) */
+.winners-out { display: flex; align-items: center; gap: 16px; padding: 20px; border-color: #71441f; }
+.winners-out__text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }

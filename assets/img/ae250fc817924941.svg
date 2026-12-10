@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Gala / Sparkle">
+<path id="star" d="M4 0C4.32 3.04 4.96 3.68 8 4C4.96 4.32 4.32 4.96 4 8C3.68 4.96 3.04 4.32 0 4C3.04 3.68 3.68 3.04 4 0Z" fill="url(#paint0_linear_0_358)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_358" x1="0" y1="4" x2="8" y2="4" gradientUnits="userSpaceOnUse">
+<stop stop-color="#71441F"/>
+<stop offset="0.25" stop-color="#B28960"/>
+<stop offset="0.5" stop-color="#CB8E40"/>
+<stop offset="0.75" stop-color="#B28960"/>
+<stop offset="1" stop-color="#71441F"/>
+</linearGradient>
+</defs>
+</svg>

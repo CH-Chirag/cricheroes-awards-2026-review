@@ -1,0 +1,61 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="360" height="760" viewBox="0 0 360 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Top art &#194;&#183; spotlight" opacity="0.8" clip-path="url(#clip0_0_219)">
+<circle id="Halo" cx="180" cy="60" r="150" fill="url(#paint0_radial_0_219)"/>
+<g id="Spotlight beam" filter="url(#filter0_f_0_219)">
+<path d="M142 -145H218L400 460H-40L142 -145Z" fill="url(#paint1_linear_0_219)"/>
+</g>
+<g id="Beam core" filter="url(#filter1_f_0_219)">
+<path d="M170 -145H190L250 250H110L170 -145Z" fill="url(#paint2_linear_0_219)"/>
+</g>
+<circle id="dust" opacity="0.15905" cx="176.389" cy="-114.974" r="0.711659" fill="#B28960"/>
+<circle id="dust_2" opacity="0.163609" cx="160.405" cy="143.132" r="0.917491" fill="#B28960"/>
+<circle id="dust_3" opacity="0.301942" cx="147.618" cy="26.6781" r="0.618523" fill="#B28960"/>
+<circle id="dust_4" opacity="0.41872" cx="168.998" cy="-72.8144" r="0.988078" fill="#B28960"/>
+<circle id="dust_5" opacity="0.329278" cx="124.742" cy="-0.207033" r="0.617572" fill="#B28960"/>
+<circle id="dust_6" opacity="0.153451" cx="189.194" cy="62.7037" r="0.878743" fill="#B28960"/>
+<circle id="dust_7" opacity="0.177594" cx="215.644" cy="-22.6493" r="0.411614" fill="#B28960"/>
+<circle id="dust_8" opacity="0.1937" cx="215.357" cy="57.7979" r="0.413529" fill="#B28960"/>
+<circle id="dust_9" opacity="0.185785" cx="184.837" cy="151.095" r="0.496901" fill="#B28960"/>
+<circle id="dust_10" opacity="0.0681406" cx="138.533" cy="172.707" r="1.30141" fill="#B28960"/>
+<circle id="dust_11" opacity="0.148823" cx="238.519" cy="100.228" r="1.34926" fill="#B28960"/>
+<circle id="dust_12" opacity="0.379458" cx="208.858" cy="-64.9887" r="1.34798" fill="#B28960"/>
+<circle id="dust_13" opacity="0.103534" cx="251.515" cy="184.943" r="0.831443" fill="#B28960"/>
+<circle id="dust_14" opacity="0.297632" cx="97.8199" cy="69.6556" r="1.35191" fill="#B28960"/>
+<circle id="dust_15" opacity="0.315704" cx="227.821" cy="-9.49264" r="0.401289" fill="#B28960"/>
+<circle id="dust_16" opacity="0.154539" cx="191.428" cy="170.355" r="1.07921" fill="#B28960"/>
+<circle id="dust_17" opacity="0.268807" cx="165.886" cy="140.919" r="1.32759" fill="#B28960"/>
+<circle id="dust_18" opacity="0.17261" cx="223.673" cy="12.622" r="0.907778" fill="#B28960"/>
+<circle id="dust_19" opacity="0.178225" cx="145.887" cy="-100.63" r="1.22722" fill="#B28960"/>
+<circle id="dust_20" opacity="0.257059" cx="186.5" cy="-9.76615" r="0.776657" fill="#B28960"/>
+</g>
+<defs>
+<filter id="filter0_f_0_219" x="-60" y="-165" width="480" height="645" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_0_219"/>
+</filter>
+<filter id="filter1_f_0_219" x="98" y="-157" width="164" height="419" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="6" result="effect1_foregroundBlur_0_219"/>
+</filter>
+<radialGradient id="paint0_radial_0_219" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 60) scale(150)">
+<stop stop-color="#CB8E40" stop-opacity="0.12"/>
+<stop offset="0.45" stop-color="#CB8E40" stop-opacity="0.045"/>
+<stop offset="1" stop-color="#CB8E40" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint1_linear_0_219" x1="180" y1="-145" x2="180" y2="460" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E0BD60" stop-opacity="0.12"/>
+<stop offset="0.45" stop-color="#CB8E40" stop-opacity="0.0375"/>
+<stop offset="1" stop-color="#B27F2C" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_219" x1="180" y1="-145" x2="180" y2="250" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E0BD60" stop-opacity="0.135"/>
+<stop offset="0.7" stop-color="#CB8E40" stop-opacity="0.0225"/>
+<stop offset="1" stop-color="#CB8E40" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0_0_219">
+<rect width="360" height="760" fill="white"/>
+</clipPath>
+</defs>
+</svg>

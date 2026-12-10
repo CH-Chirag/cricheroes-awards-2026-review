@@ -1,0 +1,54 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="360" height="760" viewBox="0 0 360 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Hero art &#194;&#183; spotlight" clip-path="url(#clip0_0_137)">
+<circle id="Halo" cx="180" cy="179" r="200" fill="url(#paint0_radial_0_137)"/>
+<g id="Spotlight beam" filter="url(#filter0_f_0_137)">
+<path d="M136 -60H224L420 538H-60L136 -60Z" fill="url(#paint1_linear_0_137)"/>
+</g>
+<g id="Beam core" filter="url(#filter1_f_0_137)">
+<path d="M168 -60H192L262 278H98L168 -60Z" fill="url(#paint2_linear_0_137)"/>
+</g>
+<circle id="dust" opacity="0.3173" cx="190.094" cy="-19.9883" r="1.17803" fill="#FDF1A4"/>
+<circle id="dust_2" opacity="0.469386" cx="167.271" cy="50.5669" r="0.796482" fill="#FDF1A4"/>
+<circle id="dust_3" opacity="0.4594" cx="146.907" cy="26.448" r="0.667308" fill="#FDF1A4"/>
+<circle id="dust_4" opacity="0.460873" cx="174.38" cy="6.22896" r="1.34488" fill="#FDF1A4"/>
+<circle id="dust_5" opacity="0.307838" cx="196.077" cy="49.2503" r="0.859824" fill="#FDF1A4"/>
+<circle id="dust_6" opacity="0.524396" cx="180.495" cy="3.99904" r="0.951604" fill="#FDF1A4"/>
+<circle id="dust_7" opacity="0.456468" cx="143.503" cy="73.6795" r="1.08041" fill="#FDF1A4"/>
+<circle id="dust_8" opacity="0.530677" cx="209.098" cy="28.9579" r="1.35519" fill="#FDF1A4"/>
+<circle id="dust_9" opacity="0.506712" cx="229.715" cy="50.5583" r="1.0133" fill="#FDF1A4"/>
+<circle id="dust_10" opacity="0.369414" cx="162.816" cy="57.2779" r="0.558174" fill="#FDF1A4"/>
+<circle id="dust_11" opacity="0.533014" cx="166.283" cy="36.6616" r="1.19632" fill="#FDF1A4"/>
+<circle id="dust_12" opacity="0.347498" cx="173.357" cy="79.2168" r="1.13882" fill="#FDF1A4"/>
+<circle id="dust_13" opacity="0.376911" cx="192.35" cy="21.726" r="0.479338" fill="#FDF1A4"/>
+</g>
+<defs>
+<filter id="filter0_f_0_137" x="-80" y="-80" width="520" height="638" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_0_137"/>
+</filter>
+<filter id="filter1_f_0_137" x="86" y="-72" width="188" height="362" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="6" result="effect1_foregroundBlur_0_137"/>
+</filter>
+<radialGradient id="paint0_radial_0_137" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 179) scale(200)">
+<stop stop-color="#CB8E40" stop-opacity="0.26"/>
+<stop offset="0.45" stop-color="#CB8E40" stop-opacity="0.06"/>
+<stop offset="1" stop-color="#CB8E40" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint1_linear_0_137" x1="180" y1="-60" x2="180" y2="538" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FDF1A4" stop-opacity="0.15"/>
+<stop offset="0.45" stop-color="#E0BD60" stop-opacity="0.05"/>
+<stop offset="1" stop-color="#B27F2C" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_137" x1="180" y1="-60" x2="180" y2="278" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FDF1A4" stop-opacity="0.16"/>
+<stop offset="0.7" stop-color="#E0BD60" stop-opacity="0.03"/>
+<stop offset="1" stop-color="#E0BD60" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0_0_137">
+<rect width="360" height="760" fill="white"/>
+</clipPath>
+</defs>
+</svg>

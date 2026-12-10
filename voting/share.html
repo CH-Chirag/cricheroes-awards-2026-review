@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<!-- V06.1 · Share your vote · share card. Figma: 1581:10148 (dark), 1593:22887 (light). States: ?event=share (V06.2 1581:10349: app → native share sheet; web → copies the link) -->
+<script>window.__DESIGN__ = {"loggedIn":true,"poll":[]};</script>
+<script src="../assets/js/design-harness.js"></script>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Share your vote · CricHeroes Popularity Awards 2026</title>
+<meta name="description" content="I've just voted in the CricHeroes Awards 2026. You can vote too.">
+<link rel="stylesheet" href="../assets/css/awards-2026.css">
+<link rel="stylesheet" href="../assets/css/nominees.css">
+</head>
+<body>
+<div class="page-bg" aria-hidden="true">
+  <img class="spotlight t-dark" src="../assets/img/306d6e1cae8114c0.svg" alt="">
+  <img class="spotlight t-light" src="../assets/img/40b1b94f6da2f1ff.svg" alt="">
+</div>
+
+<div class="page">
+  <header class="app-bar">
+    <button class="app-bar__back" type="button" data-back onclick="goBack()" aria-label="Back"><i></i></button>
+    <h1 class="app-bar__title">Your vote matters</h1>
+    <span class="app-bar__trail"></span>
+  </header>
+
+  <main class="share">
+    <h2 class="share__title">Emerging batter</h2>
+    <p class="gala-head"><span class="gala-head__text">10 nominees</span></p>
+    <ul class="share__photos" aria-label="Nominees">
+      <li><img src="../assets/img/6b88beac3c226293.png" alt="Aarav Sharma" onerror="this.onerror=null;this.src='../assets/img/default.jpg'"></li>
+      <li><img src="../assets/img/5c86771d1dd22f7f.png" alt="Vihaan Patel" onerror="this.onerror=null;this.src='../assets/img/default.jpg'"></li>
+      <li><img src="../assets/img/300515ec3226de52.png" alt="Kabir Khan" onerror="this.onerror=null;this.src='../assets/img/default.jpg'"></li>
+      <li><img src="../assets/img/df1e1a99e9d4ea21.png" alt="Venkataraghavan Subramaniam Krishnamurthy Iyengar Junior" onerror="this.onerror=null;this.src='../assets/img/default.jpg'"></li>
+      <li><img src="../assets/img/nominee-photo-missing.jpg" alt="Reyansh Reddy" onerror="this.onerror=null;this.src='../assets/img/default.jpg'"></li>
+      <li><img src="../assets/img/d73424b87abe6f27.png" alt="Arjun Singh" onerror="this.onerror=null;this.src='../assets/img/default.jpg'"></li>
+      <li><img src="../assets/img/5cfd535c12bf14be.png" alt="Sai Mehta" onerror="this.onerror=null;this.src='../assets/img/default.jpg'"></li>
+      <li><img src="../assets/img/6e64196794d6c098.png" alt="Ayaan Das" onerror="this.onerror=null;this.src='../assets/img/default.jpg'"></li>
+      <li><img src="../assets/img/48f222e48fed4659.png" alt="Dhruv Nair" onerror="this.onerror=null;this.src='../assets/img/default.jpg'"></li>
+      <li><img src="../assets/img/6b88beac3c226293.png" alt="Krish Joshi" onerror="this.onerror=null;this.src='../assets/img/default.jpg'"></li>
+    </ul>
+    <button class="share__btn" type="button" data-share onclick="shareVote()">Share your vote</button>
+  </main>
+</div>
+
+<script>
+function shareVote() {
+  var text = 'I have just cast my vote in the CricHeroes Awards 2026. You can vote too, check';
+  var url = 'https://cricheroes.com/awards/popularity-awards/emerging-batter-2026'
+    + '?utm_source=link_share&utm_medium=' + (window.DESIGN && window.DESIGN.inApp ? window.DESIGN.platform : 'web')
+    + '&utm_campaign=emerging_batter&utm_id=popularity_awards';
+  shareLink(text, url);
+}
+</script>
+</body>
+</html>

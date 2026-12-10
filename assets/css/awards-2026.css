@@ -1,0 +1,241 @@
+/* CricHeroes Awards 2026 · shared styles
+   Source: Figma "AWARDS" › review_and_feedback › "Awards 2026 · screens by scenario (Dark / Light)".
+   Style: Pavilion premium. Gold = the khaki gradient (buttons, sparkles, gradient titles) only.
+   Theme: <html data-theme="dark|light">. Dark is the default; the design harness reads ?theme=light.
+   Layout: one mobile column (Figma frames are 360 wide). Like the 2025 build, the column is held at
+   414 px and centred on wider screens. */
+
+@font-face {
+  font-family: "Ubuntu Sans";
+  src: url("../fonts/UbuntuSans-VariableFont_wdth_wght.ttf") format("truetype");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* ---------- Tokens (Figma variables) ---------- */
+:root,
+[data-theme="dark"] {
+  --bg: #0b0b0b;                 /* Screen Background/Primary */
+  --bg-elevated: #1c1c1e;        /* Screen Background/Primary Elevated */
+  --bg-tertiary: #3a3a3c;        /* Screen Background/Tertiary Elevated */
+  --label-high: #feffff;         /* Labels/Grey/High */
+  --label-medium: #8e8e93;       /* Labels/Grey/Medium */
+  --label-low: #48484a;          /* Labels/Grey/Low */
+  --icon-high: #8e8e93;          /* Icons/Grey/High */
+  --gold-line: rgba(113, 68, 31, .4);   /* card stroke #71441F (measured on the render) */
+  --scrim: rgba(0, 0, 0, .6);
+  --satin: linear-gradient(93.4deg, #0b0b0b 40%, #24190e 4%, #0b0b0b 24%, #1a120a 60%, #0b0b0b 84%, #2a1c0d 120%, #0b0b0b 160%);
+  --glow-1: rgba(224, 189, 96, .2);
+  --glow-2: rgba(178, 137, 96, .06);
+  --glow-3: rgba(178, 137, 96, 0);
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #feffff;
+  --bg-elevated: #feffff;
+  --bg-tertiary: #feffff;
+  --label-high: #0b0b0b;
+  --label-medium: #8e8e93;
+  --label-low: #c7c7cc;
+  --icon-high: #8e8e93;
+  --gold-line: rgba(113, 68, 31, .32);
+  --scrim: rgba(11, 11, 11, .45);
+  --satin: linear-gradient(93.4deg, #feffff 40%, #f3e9da 4%, #feffff 24%, #f7f0e5 60%, #feffff 84%, #efe2cd 120%, #feffff 160%);
+  --glow-1: rgba(224, 189, 96, .16);
+  --glow-2: rgba(203, 142, 64, .05);
+  --glow-3: rgba(203, 142, 64, 0);
+  color-scheme: light;
+}
+:root {
+  --white: #feffff;              /* Labels/Static/White_High */
+  --yellow: #f2a93b;             /* Reserved/Other Shades/Yellow */
+  --gold: linear-gradient(90deg, #71441f 0%, #b28960 25%, #cb8e40 50%, #b28960 75%, #71441f 100%);
+  --gold-rev: linear-gradient(270deg, #71441f 0%, #b28960 25.85%, #cb8e40 51.7%, #b28960 75.85%, #71441f 100%);
+  --font: "Ubuntu Sans", sans-serif;
+  --r-12: 12px;
+  --r-16: 16px;
+  --r-pill: 999px;
+  --gutter: 16px;
+}
+
+/* Theme-specific assets: put both files in the markup, CSS shows one. */
+[data-theme="dark"] .t-light,
+[data-theme="light"] .t-dark { display: none !important; }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: normal;
+  color: var(--label-high);
+  background: var(--bg);
+  position: relative;
+  overflow-x: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+  text-wrap: pretty;
+}
+@media (min-width: 480px) {
+  body { width: 414px; margin: 0 auto; box-shadow: 0 0 0 1px var(--gold-line); }
+}
+img { max-width: 100%; display: block; -webkit-user-drag: none; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+p, h1, h2, h3, h4 { margin: 0; font-weight: inherit; font-size: inherit; }
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Type roles (Figma text styles, line-height normal) ---------- */
+.display-s  { font-size: 36px; font-weight: 500; }
+.title-m    { font-size: 28px; font-weight: 500; }
+.header-s   { font-size: 18px; font-weight: 500; }
+.body-l     { font-size: 16px; font-weight: 500; }
+.body-s     { font-size: 13px; font-weight: 400; }
+.label-l    { font-size: 14px; font-weight: 600; }
+.label-m    { font-size: 12px; font-weight: 400; }
+.label-m-em { font-size: 12px; font-weight: 700; }
+.label-s    { font-size: 10px; font-weight: 500; }
+.c-high   { color: var(--label-high); }
+.c-medium { color: var(--label-medium); }
+.c-yellow { color: var(--yellow); }
+.c-white  { color: var(--white); }
+.gold-text {
+  background: var(--gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Page background (Background frame) ---------- */
+.page-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; background: var(--satin); }
+.page-bg::before {               /* Top glow 680 × 620 at -160, -300 */
+  content: ""; position: absolute; left: -160px; top: -300px; width: 680px; height: 620px;
+  background: radial-gradient(ellipse 340px 310px at 50% 50%, var(--glow-1) 0%, var(--glow-2) 40%, var(--glow-3) 100%);
+}
+.page-bg .spotlight { position: absolute; left: 0; top: 0; width: 100%; height: 760px; object-fit: fill; }
+.page { position: relative; z-index: 1; }
+
+/* ---------- Premium / App bar ---------- */
+.app-bar {
+  display: flex; align-items: center; gap: 12px;
+  height: 56px; padding: 8px 16px;
+  position: relative; z-index: 2;
+}
+.app-bar__back {
+  width: 24px; height: 24px; flex: none; position: relative;
+}
+.app-bar__back::after {          /* 44 px tap area */
+  content: ""; position: absolute; inset: -10px;
+}
+/* The Back Arrow SVG is exported white for both themes; drawn as a mask so it takes the label colour. */
+.app-bar__back i {
+  display: block; width: 24px; height: 24px;
+  background: var(--label-high);
+  -webkit-mask: url("../img/a22886cbec82aca5.svg") center / 24px 24px no-repeat;
+  mask: url("../img/a22886cbec82aca5.svg") center / 24px 24px no-repeat;
+}
+.app-bar__title { flex: 1; min-width: 0; text-align: center; font-size: 16px; font-weight: 500; color: var(--label-high); }
+.app-bar__trail { width: 24px; height: 24px; flex: none; }
+
+/* ---------- Gala / Section header ---------- */
+.gala-head {
+  display: flex; align-items: center; gap: 8px;
+  height: 20px; padding: 0 24px; width: 100%;
+}
+.gala-head::before, .gala-head::after { content: ""; flex: 1 0 0; height: 1px; min-width: 1px; }
+.gala-head::before { background: linear-gradient(90deg, rgba(178, 127, 44, 0), rgba(247, 221, 123, .6)); }
+.gala-head::after  { background: linear-gradient(90deg, rgba(247, 221, 123, .6), rgba(178, 127, 44, 0)); }
+.gala-head__text { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--yellow); white-space: nowrap; }
+.sparkle { width: 8px; height: 8px; flex: none; }
+.gala-head__text::before, .gala-head__text::after,
+.eyebrow::before, .eyebrow::after {
+  content: ""; width: 8px; height: 8px; flex: none;
+  background: url("../img/ae250fc817924941.svg") center / 8px 8px no-repeat;
+}
+.eyebrow { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--yellow); }
+
+/* ---------- Premium / Gold button ---------- */
+.btn-gold {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 12px 24px;
+  border-radius: var(--r-pill);
+  background: var(--gold);
+  color: var(--white); font-size: 12px; font-weight: 700; text-align: center; white-space: nowrap;
+  cursor: pointer;
+}
+.btn-gold:active { filter: brightness(.92); }
+.btn-gold--block { display: flex; width: 100%; }
+
+/* Round gold arrow button (Overlay 32 px) */
+.fab-arrow {
+  width: 32px; height: 32px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-pill); background: var(--gold-rev);
+}
+.fab-arrow img { width: 24px; height: 24px; }
+.fab-arrow--ring { border: 1px solid #71441f; }
+
+/* ---------- Cards and tiles ---------- */
+.card {
+  position: relative; overflow: hidden;
+  background: var(--bg-elevated);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--r-16);
+}
+/* Corner rings: decorative gold circles in the top-right corner */
+.ring { position: absolute; pointer-events: none; }
+.ring--110 { width: 110px; height: 110px; right: -50.5px; top: -50.5px; }
+.ring--68  { width: 68.2px; height: 68.2px; right: -29.6px; top: -29.6px; }
+.ring--150 { width: 150px; height: 150px; right: -68.5px; top: -68.5px; }
+.ring--93  { width: 93px; height: 93px; right: -40px; top: -40px; }
+
+/* Icon badge (Overlay 40 px) */
+.icon-badge {
+  width: 40px; height: 40px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  border: 1px solid var(--label-low);
+}
+.icon-badge img { width: 24px; height: 24px; }
+
+/* Gold text link with chevron */
+.link-gold { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--yellow); white-space: nowrap; }
+.link-gold::after {
+  content: ""; width: 5.5px; height: 9.5px; margin-left: 0;
+  background: url("../img/4c714b51c8b3d6c8.svg") center / 5.5px 9.5px no-repeat;
+}
+
+/* ---------- Carousel + dots ---------- */
+.carousel {
+  display: flex; gap: 8px;
+  align-self: stretch; width: 100%; min-width: 0;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 0 16px; scroll-padding: 0 16px;
+  scrollbar-width: none;
+}
+.carousel::-webkit-scrollbar { display: none; }
+.carousel > * { scroll-snap-align: start; flex: none; }
+.dots { display: flex; gap: 4px; justify-content: center; height: 4px; }
+.dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--label-medium); }
+.dots i.is-active { background: var(--label-high); }
+
+/* ---------- Section rhythm ---------- */
+.section { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 0; width: 100%; }
+.section--inset { padding-left: 16px; padding-right: 16px; }
+
+/* ---------- Scrim and modal shell (shared by vote / winner modals) ---------- */
+.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 50; display: none; }
+.scrim.is-open { display: flex; align-items: center; justify-content: center; padding: 24px; }
+@media (min-width: 480px) {
+  .scrim { left: 50%; width: 414px; transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
