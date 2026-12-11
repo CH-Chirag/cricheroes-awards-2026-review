@@ -31,7 +31,7 @@
 }
 .chip.is-selected { background: var(--gold); border-color: transparent; color: var(--white); }
 .chip:disabled, .chip[aria-disabled="true"] { cursor: default; }
-.chip--off { opacity: .35; color: var(--white); }          /* Filter chip · disabled (2025 during voting) */
+.chip--off { opacity: .4; }          /* Filter chip · disabled (2026 during voting). Keeps the chip's own label colour so it reads in light too. */
 .chip--current { background: var(--chip-current); border-color: transparent; opacity: .4; }  /* selected + disabled */
 .chip__chevron { width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; }
 .chip__chevron img { width: 5px; height: 9px; transform: rotate(90deg); }

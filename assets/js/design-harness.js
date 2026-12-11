@@ -49,9 +49,14 @@
 
   function note(title, detail) {
     // Inside the review board the note shows on the board, outside the phone, so the screen stays as designed.
-    try {
-      if (window.parent !== window && typeof window.parent.boardNote === 'function') { window.parent.boardNote(title, detail); return; }
-    } catch (e) {}
+    // Opened as a file (file:///) the browser won't let the preview call the board directly, so the note is posted to it instead.
+    if (window.parent !== window) {
+      try {
+        if (typeof window.parent.boardNote === 'function') { window.parent.boardNote(title, detail); return; }
+      } catch (e) {
+        try { window.parent.postMessage({awardsDesignNote: {title: String(title), detail: String(detail)}}, '*'); return; } catch (e2) {}
+      }
+    }
     var box = document.createElement('div');
     box.setAttribute('role', 'status');
     box.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#fff;color:#111;max-width:390px;margin:0 auto;'

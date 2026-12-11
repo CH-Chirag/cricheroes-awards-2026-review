@@ -28,8 +28,7 @@
   <main class="past">
     <div class="years" role="group" aria-label="Year">
       <button class="chip is-selected" type="button" data-year="2026" aria-pressed="true">2026</button>
-      <!-- 2025: opens last year's live winners page (its own design), so it is a link, not a panel -->
-      <a class="chip" href="https://awards.cricheroes.com/award-winners-2025" target="_blank" rel="noopener">2025</a>
+      <button class="chip" type="button" data-year="2025" aria-pressed="false">2025</button>
       <button class="chip" type="button" data-year="2024" aria-pressed="false">2024</button>
       <button class="chip" type="button" data-year="2023" aria-pressed="false">2023</button>
       <button class="chip" type="button" data-year="2022" aria-pressed="false">2022</button>
@@ -76,6 +75,46 @@
       </a>
     </section>
 
+    <!-- 2025: one card per region, as on last year's page. All three open last year's live winners page (its own design); the developers set the address for each region. -->
+    <section class="year-panel" id="year-2025" aria-label="2025 winners by region" hidden>
+      <a class="card region-card" href="https://awards.cricheroes.com/award-winners-2025" target="_blank" rel="noopener">
+        <span class="region-card__name">India</span>
+        <span class="region-card__icons">
+          <span class="map map--in">
+            <img class="t-dark" src="../assets/img/5b8c6d7a3f0e6cee.svg" alt="">
+            <img class="t-light" src="../assets/img/d98b71801e6a5237.svg" alt="">
+          </span>
+        </span>
+        <img class="region-card__go" src="../assets/img/aa972142d5169631.svg" alt="">
+      </a>
+      <a class="card region-card" href="https://awards.cricheroes.com/award-winners-2025" target="_blank" rel="noopener">
+        <span class="region-card__name">Middle East</span>
+        <span class="region-card__icons">
+          <span class="map map--me">
+            <img class="t-dark" src="../assets/img/ad67b854cce02503.svg" alt="">
+            <img class="t-light" src="../assets/img/5bf35de8000b945b.svg" alt="">
+          </span>
+        </span>
+        <img class="region-card__go" src="../assets/img/aa972142d5169631.svg" alt="">
+      </a>
+      <a class="card region-card" href="https://awards.cricheroes.com/award-winners-2025" target="_blank" rel="noopener">
+        <span class="region-card__name">Americas<br>&amp; Australia</span>
+        <span class="region-card__icons">
+          <span class="map map--am">
+            <img class="map__north t-dark" src="../assets/img/1b5b2a2b93315eec.svg" alt="">
+            <img class="map__south t-dark" src="../assets/img/6d1b6c04cf32e6f4.svg" alt="">
+            <img class="map__north t-light" src="../assets/img/71b9ea4e13729585.svg" alt="">
+            <img class="map__south t-light" src="../assets/img/88524b690c1539dd.svg" alt="">
+          </span>
+          <span class="map map--au">
+            <img class="t-dark" src="../assets/img/2022117547abc6b5.svg" alt="">
+            <img class="t-light" src="../assets/img/e73f5000b19e35e1.svg" alt="">
+          </span>
+        </span>
+        <img class="region-card__go" src="../assets/img/aa972142d5169631.svg" alt="">
+      </a>
+    </section>
+
     <!-- Earlier years: Global card + the year's story (layout from V07.1) -->
     <section class="year-panel" id="year-2024" aria-label="2024 winners" hidden>
       <a class="card region-card" href="https://cricheroes.com/awards/award-winners-2024" target="_blank" rel="noopener">
@@ -83,7 +122,7 @@
         <img class="region-card__go" src="../assets/img/aa972142d5169631.svg" alt="">
       </a>
       <div class="card year-story">
-        <h2 class="header-s gold-text">Your Cricket Matters</h2>
+        <h2 class="header-s gold-text">Your cricket matters.</h2>
         <p class="body-s c-medium">Over 200 players and community members were celebrated. Youngsters. Veterans. Scorers. Organisers. Even&nbsp;grounds.</p>
       </div>
     </section>
