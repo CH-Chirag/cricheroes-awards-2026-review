@@ -40,6 +40,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn{height:44px;padding:0 14px;border-radius:8px;border:1px solid #d5d8de;background:#fff;font-weight:500;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .btn:hover{background:#f2f3f5}
 .btn[disabled]{opacity:.4;cursor:default}
+.notes{display:flex;flex-direction:column;gap:8px;padding:0 20px}
+.notes:not(:empty){padding-top:12px}
+.note{display:flex;align-items:flex-start;gap:12px;background:#fff8ec;border:1px solid #cb8e40;border-radius:8px;padding:10px 12px;max-width:760px;width:100%;margin:0 auto}
+.note__text{flex:1;min-width:0;overflow-wrap:anywhere}
+.note__text b{display:block}
+.note__close{flex:none;width:32px;height:32px;border:0;background:none;border-radius:6px;font-size:18px;line-height:1;color:#5b6472}
+.note__close:hover{background:#f2e6d2}
 .stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-start;gap:24px;padding:20px;overflow:auto}
 .phone{flex:none;display:flex;flex-direction:column;gap:8px;height:100%;max-height:900px}
 .phone__label{font-size:12px;font-weight:700;color:#5b6472;text-align:center}
@@ -83,6 +90,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <button class="btn" id="reload">Restart</button>
     <a class="btn" id="open" target="_blank" rel="noopener">Open in new tab</a>
   </div>
+  <div class="notes" id="notes" aria-live="polite"></div>
   <div class="stage" id="stage"></div>
 </main>
 <script>
@@ -99,7 +107,7 @@ if (window.innerWidth < 840 && state.theme === 'both') state.theme = 'dark';
 var list = document.getElementById('list'), pick = document.getElementById('pick'), stage = document.getElementById('stage');
 
 // BUILD goes on every preview address so a browser never shows an older saved copy of a page.
-var BUILD = '1211102140';
+var BUILD = '1211103008';
 function urlFor(r, theme) { return r.url + (r.url.indexOf('?') > -1 ? '&' : '?') + (theme === 'light' ? 'theme=light&' : '') + 'v=' + BUILD; }
 
 function buildList(q) {
@@ -137,7 +145,7 @@ function render() {
   document.getElementById('t-name').textContent = r.id + ' · ' + r.name;
   document.getElementById('t-meta').textContent = r.group + ' · ' + (state.i + 1) + ' of ' + SCREENS.length;
   var themes = state.theme === 'both' ? ['dark', 'light'] : [state.theme];
-  stage.innerHTML = '';
+  stage.innerHTML = ''; notes.innerHTML = '';
   themes.forEach(function (t) {
     var p = document.createElement('div'); p.className = 'phone';
     if (themes.length > 1) { var l = document.createElement('div'); l.className = 'phone__label'; l.textContent = t === 'dark' ? 'Dark' : 'Light'; p.appendChild(l); }
@@ -199,6 +207,19 @@ function link(f) {
     });
   }, true);
 }
+/* Design notes from the previews show here, outside the phone. In Both view the two previews send the same note; it shows once. */
+var notes = document.getElementById('notes'), lastNote = '', lastNoteAt = 0;
+window.boardNote = function (title, detail) {
+  var key = title + '|' + detail, now = Date.now();
+  if (key === lastNote && now - lastNoteAt < 1500) return;
+  lastNote = key; lastNoteAt = now;
+  var n = document.createElement('div'); n.className = 'note';
+  n.innerHTML = '<div class="note__text"><b></b><span></span></div><button class="note__close" aria-label="Close note">×</button>';
+  n.querySelector('b').textContent = 'Design note: ' + title;
+  n.querySelector('span').innerHTML = detail;
+  n.querySelector('button').onclick = function () { n.remove(); };
+  notes.innerHTML = ''; notes.appendChild(n);
+};
 function go(i) { if (i < 0 || i >= SCREENS.length) return; state.i = i; render(); }
 
 document.querySelectorAll('[data-theme]').forEach(function (b) { b.onclick = function () { state.theme = b.dataset.theme; render(); }; });

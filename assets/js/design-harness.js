@@ -48,6 +48,10 @@
   };
 
   function note(title, detail) {
+    // Inside the review board the note shows on the board, outside the phone, so the screen stays as designed.
+    try {
+      if (window.parent !== window && typeof window.parent.boardNote === 'function') { window.parent.boardNote(title, detail); return; }
+    } catch (e) {}
     var box = document.createElement('div');
     box.setAttribute('role', 'status');
     box.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#fff;color:#111;max-width:390px;margin:0 auto;'
@@ -62,14 +66,15 @@
   function appEvent(payload) {
     var action = payload.action || 'app action';
     if (action === 'status-bar-color-change') return;
-    var message = payload.data && payload.data.message ? payload.data.message : JSON.stringify(payload.data || {});
+    var message = payload.data && payload.data.message ? payload.data.message
+      : payload.data && Object.keys(payload.data).length ? JSON.stringify(payload.data) : '';
     var labels = {
       'share-content': 'the app opens its native share sheet with this text',
       'back-to-app': 'the web view closes and the app screen returns',
       'in-app-redirection': 'the app opens this profile screen',
       'social-media': 'the app opens this social page'
     };
-    note(action, (labels[action] || 'sent to the app') + ': ' + message);
+    note(action, (labels[action] || 'sent to the app') + (message ? ': ' + message : ''));
   }
 
   // Stand-ins for the app: handleWebviewActions (assets/js/awards-common.js, unchanged from 2025) calls these.
