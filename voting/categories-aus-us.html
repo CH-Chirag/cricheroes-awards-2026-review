@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<!-- V09.4 · Region categories · Americas & Australia · Batting tab. Figma: 1578:10055 (dark), 1593:26981 (light). States: ?tab=popularity|batting|bowling|fielding|community|all-rounder (tabs this region has; default batting) · ?event=region-drawer (V09.2 region filter open; Figma 1579:8343 dark, 1593:25969 light) · ?event=expand (first row open, not in Figma) -->
+<!-- V09.4 · Region categories · Americas & Australia · Batting tab. Figma: 1578:10055 (dark), 1593:26981 (light). States: ?tab=batting|bowling|fielding|all-rounder (default batting) · ?event=region-drawer (V09.2 region filter open; Figma 1579:8343 dark, 1593:25969 light) · ?event=expand (first row open, not in Figma) -->
 <script>window.__DESIGN__ = {loggedIn: false, poll: []};</script>
 <script src="../assets/js/design-harness.js"></script>
 <script>window.DESIGN_EVENTS = {
@@ -31,6 +31,8 @@
 
   <h2 class="cc-region"><img class="sparkle" src="../assets/img/ae250fc817924941.svg" alt=""><span class="cc-region__name">Americas &amp; Australia</span><img class="sparkle" src="../assets/img/ae250fc817924941.svg" alt=""></h2>
 
+  <p class="cc-note cc-note--region">All awards in this region are for men. Each award counts tennis ball and leather ball matches&nbsp;together.</p>
+
   <div class="cc-tabs" role="tablist" aria-label="Award groups">
     <button class="cc-tab" type="button" role="tab" id="tab-batting" aria-controls="list-batting" aria-selected="false" tabindex="-1" data-tab="batting">Batting</button>
     <button class="cc-tab" type="button" role="tab" id="tab-bowling" aria-controls="list-bowling" aria-selected="false" tabindex="-1" data-tab="bowling">Bowling</button>
@@ -39,59 +41,35 @@
   </div>
 
     <div class="cc-list" role="tabpanel" id="list-batting" aria-labelledby="tab-batting" hidden>
+      <p class="cc-note">These awards go to the best stats of 2026. Only verified players from completed, authentic limited-overs matches&nbsp;count.</p>
       <div class="card cc-acc">
         <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="batting-1" id="batting-1-h"><span>Batter of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="batting-1" role="region" aria-labelledby="batting-1-h" hidden><div class="crit"><h4>Most runs scored in 2026.*</h4><p>10+ overs matches.</p><h4>General criteria:</h4><ul><li>Only verified players from completed, authentic limited-overs matches will be considered.</li><li>*In case of a tie, batting average will be considered.</li></ul></div></div>
-      </div>
-      <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="batting-2" id="batting-2-h"><span>Most hundreds</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="batting-2" role="region" aria-labelledby="batting-2-h" hidden><div class="crit"><h4>Most centuries scored in 2026.*</h4><ul><li>10+ overs matches.</li></ul><h4>General criteria:</h4><ul><li>Only verified players from completed, authentic limited-overs matches will be considered.</li><li>*In case of a tie, batting average will be considered.</li></ul></div></div>
-      </div>
-      <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="batting-3" id="batting-3-h"><span>Emerging batter</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="batting-3" role="region" aria-labelledby="batting-3-h" hidden><div class="crit"><h4>Most runs scored in 2026.*</h4><ul><li>Players aged between 6–15 years.</li><li>Limited overs leather ball matches with 10+ overs.</li></ul><h4>General criteria:</h4><ul><li>Only verified players from completed, authentic limited-overs matches will be considered.</li><li>*In case of a tie on runs, batting average will be considered.</li></ul></div></div>
-      </div>
-      <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="batting-4" id="batting-4-h"><span>Veteran batter</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="batting-4" role="region" aria-labelledby="batting-4-h" hidden><div class="crit"><h4>Most runs scored in 2026.*</h4><ul><li>Players aged between 40–70 years.</li><li>10+ overs matches.</li></ul><h4>General criteria:</h4><ul><li>Only verified players from completed, authentic limited-overs matches will be considered.</li><li>*In case of a tie on runs, batting average will be considered.</li></ul></div></div>
+        <div class="cc-acc__panel" id="batting-1" role="region" aria-labelledby="batting-1-h" hidden><div class="crit"><p>Most runs scored in 2026.</p><ul><li>One award, with tennis ball (at least 6 overs) and leather ball (at least 10 overs) matches counted&nbsp;together</li></ul><p>If two players are tied on runs, the one with the higher batting average&nbsp;wins.</p></div></div>
       </div>
     </div>
     <div class="cc-list" role="tabpanel" id="list-bowling" aria-labelledby="tab-bowling" hidden>
+      <p class="cc-note">These awards go to the best stats of 2026. Only verified players from completed, authentic limited-overs matches&nbsp;count.</p>
       <div class="card cc-acc">
         <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="bowling-1" id="bowling-1-h"><span>Bowler of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="bowling-1" role="region" aria-labelledby="bowling-1-h" hidden><div class="crit"><h4>Most wickets taken in 2026.*</h4><p>10+ overs matches.</p><h4>General criteria:</h4><ul><li>Only verified players from completed, authentic limited-overs matches will be considered.</li><li>*In case of a tie on wickets, bowling economy will be considered.</li></ul></div></div>
-      </div>
-      <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="bowling-2" id="bowling-2-h"><span>Most five-wicket hauls</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="bowling-2" role="region" aria-labelledby="bowling-2-h" hidden><div class="crit"><h4>Most 5-wicket hauls taken in 2026.*</h4><ul><li>10+ overs matches.</li></ul><h4>General criteria:</h4><ul><li>Only verified players from completed, authentic limited-overs matches will be considered.</li><li>*In case of a tie on 5-wicket hauls, total wickets taken in 2026 will be considered.</li></ul></div></div>
-      </div>
-      <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="bowling-3" id="bowling-3-h"><span>Emerging bowler</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="bowling-3" role="region" aria-labelledby="bowling-3-h" hidden><div class="crit"><h4>Most wickets taken in 2026.*</h4><ul><li>Players aged between 6–15 years.</li><li>In limited overs leather ball matches with 10+ overs.</li></ul><h4>General criteria:</h4><ul><li>Only verified players from completed, authentic limited-overs matches will be considered.</li><li>*In case of a tie on wickets, bowling economy will be considered.</li></ul></div></div>
-      </div>
-      <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="bowling-4" id="bowling-4-h"><span>Veteran bowler</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="bowling-4" role="region" aria-labelledby="bowling-4-h" hidden><div class="crit"><h4>Most wickets taken in 2026.*</h4><ul><li>By players aged 40–70 years.</li><li>In limited overs matches: 6+ overs for tennis ball, 10+ overs for leather ball.</li></ul><h4>General criteria:</h4><ul><li>Only verified players from completed, authentic limited-overs matches will be considered.</li><li>*In case of a tie on wickets, bowling economy will be considered.</li></ul></div></div>
+        <div class="cc-acc__panel" id="bowling-1" role="region" aria-labelledby="bowling-1-h" hidden><div class="crit"><p>Most wickets taken in 2026.</p><ul><li>One award, with tennis ball (at least 6 overs) and leather ball (at least 10 overs) matches counted&nbsp;together</li></ul><p>If two players are tied on wickets, the one with the better economy&nbsp;wins.</p></div></div>
       </div>
     </div>
     <div class="cc-list" role="tabpanel" id="list-fielding" aria-labelledby="tab-fielding" hidden>
+      <p class="cc-note">These awards go to the best stats of 2026. Only verified players from completed, authentic limited-overs matches&nbsp;count.</p>
       <div class="card cc-acc">
         <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="fielding-1" id="fielding-1-h"><span>Wicket keeper of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="fielding-1" role="region" aria-labelledby="fielding-1-h" hidden><div class="crit"><p>Most dismissals via stumpings and caught behind in 2026.</p><p>In limited overs matches with 6+ overs for tennis ball and 10+ overs for leather ball.</p></div></div>
+        <div class="cc-acc__panel" id="fielding-1" role="region" aria-labelledby="fielding-1-h" hidden><div class="crit"><p>Most stumpings and caught behinds in&nbsp;2026.</p><ul><li>One award, with tennis ball (at least 6 overs) and leather ball (at least 10 overs) matches counted&nbsp;together</li></ul><p>If two players are tied, the one with more dismissals per match&nbsp;wins.</p></div></div>
       </div>
       <div class="card cc-acc">
         <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="fielding-2" id="fielding-2-h"><span>Fielder of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="fielding-2" role="region" aria-labelledby="fielding-2-h" hidden><div class="crit"><p>Most outfield dismissals in 2026 are considered.</p></div></div>
+        <div class="cc-acc__panel" id="fielding-2" role="region" aria-labelledby="fielding-2-h" hidden><div class="crit"><p>Most catches and run-outs in 2026, not counting those as wicket&nbsp;keeper.</p><ul><li>One award, with tennis ball (at least 6 overs) and leather ball (at least 10 overs) matches counted&nbsp;together</li></ul><p>If two players are tied, the one with more dismissals per match&nbsp;wins.</p></div></div>
       </div>
     </div>
     <div class="cc-list" role="tabpanel" id="list-all-rounder" aria-labelledby="tab-all-rounder" hidden>
+      <p class="cc-note">These awards go to the best stats of 2026. Only verified players from completed, authentic limited-overs matches&nbsp;count.</p>
       <div class="card cc-acc">
         <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="all-rounder-1" id="all-rounder-1-h"><span>All-rounder of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="all-rounder-1" role="region" aria-labelledby="all-rounder-1-h" hidden><div class="crit"><h4>Most MVP points in 2026 in limited overs matches.*</h4><p>10+ overs matches.</p><ul><li>Only verified players from completed, authentic limited-overs matches will be considered.</li><li>*Must have both batted and bowled in the same match.</li></ul></div></div>
-      </div>
-      <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="all-rounder-2" id="all-rounder-2-h"><span>Veteran all-rounder</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="all-rounder-2" role="region" aria-labelledby="all-rounder-2-h" hidden><div class="crit"><h4>Most combined batting and bowling MVP in 2026.</h4><ul><li>Players aged between 40–70 years.</li><li>Matches with 6+ overs for tennis ball and 10+ overs for leather ball.</li></ul></div></div>
+        <div class="cc-acc__panel" id="all-rounder-1" role="region" aria-labelledby="all-rounder-1-h" hidden><div class="crit"><p>Most MVP points in 2026, batting and bowling in the same&nbsp;match.</p><ul><li>One award, with tennis ball (at least 6 overs) and leather ball (at least 10 overs) matches counted&nbsp;together</li></ul><p>If two players are tied on MVP points, the one with more total runs wins. If they’re still tied, more total wickets&nbsp;wins.</p></div></div>
       </div>
     </div>
 
@@ -126,7 +104,7 @@
   // Share: same function name as 2025; the fallbacks live in awards-common.js
   async function shareLinkFunction() {
     const shareTitle = "CricHeroes Awards 2026 – Americas & Australia categories";
-    const commonShareText = "View CricHeroes Awards 2026 categories for Americas & Australia: Batter of the year, Most hundreds, Emerging batter and more.";
+    const commonShareText = "View CricHeroes Awards 2026 categories for Americas & Australia: Batter of the year, Bowler of the year, Wicket keeper of the year and more.";
     const shareLink = "https://cricheroes.com/awards/categories/categories-aus-us";
     return shareContent(shareTitle, commonShareText, shareLink);
   }

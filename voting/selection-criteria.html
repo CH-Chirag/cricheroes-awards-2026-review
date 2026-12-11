@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<!-- V10.1 · Selection criteria · All criteria. Figma: 1578:9531 (dark), 1593:24445 (light). States: #POPULARITY|#BATTING|#BOWLING|#FIELDING|#OTHER scrolls to a group (as 2025) · ?event=expand (first row open, not in Figma) -->
+<!-- V10.1 · Selection criteria · All criteria. Figma: 1578:9531 (dark), 1593:24445 (light). States: #DECADE|#POPULARITY|#BATTING|#BOWLING|#FIELDING|#OTHER|#COMMUNITY scrolls to a group (as 2025; #OTHER lands on All-rounder). Copy: India criteria from the content doc · ?event=expand (first row open, not in Figma) -->
 <script>window.__DESIGN__ = {loggedIn: false, poll: []};</script>
 <script src="../assets/js/design-harness.js"></script>
 <script>window.DESIGN_EVENTS = {
@@ -29,99 +29,136 @@
   </header>
 
   <main class="cc-criteria">
+    <section class="cc-group" id="DECADE" aria-labelledby="h-decade">
+      <h2 class="gala-head" id="h-decade"><span class="gala-head__text">Player of the Decade</span></h2>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="decade-1" id="decade-1-h"><span>Player of the Decade</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="decade-1" role="region" aria-labelledby="decade-1-h" hidden><div class="crit"><p>A special award to mark 10 years of CricHeroes, given once every decade. Two awards: tennis ball and leather&nbsp;ball.</p><ul><li>Played every season from 2017 to 2026, with at least 50 matches in at least 8 of the&nbsp;10</li><li>Decade points: 1 per run, 20 per wicket (30 in leather ball), 10 per catch, stumping or&nbsp;run-out</li><li>Tennis ball: matches of at least 6 overs</li><li>Leather ball: matches of at least 10 overs on a full&nbsp;ground</li></ul><p>If two players are tied, the one with more Decade points per match&nbsp;wins.</p></div></div>
+      </div>
+    </section>
     <section class="cc-group" id="POPULARITY" aria-labelledby="h-popularity">
       <h2 class="gala-head" id="h-popularity"><span class="gala-head__text">Popularity Awards</span></h2>
-        <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="popularity-1" id="popularity-1-h"><span>Categories</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="popularity-1" role="region" aria-labelledby="popularity-1-h" hidden><div class="crit"><p>Popularity Awards involve a voting process where everyone can vote for their favourite nominees in 10 categories. The nominees with the highest number of votes in each category are then recognised as the winners of the Popularity Awards.</p><h4>Categories</h4><ul><li><strong>Emerging batter:</strong> Only leather ball players aged 6-15 years with the most runs scored are considered.</li><li><strong>Emerging bowler:</strong> Only leather ball players aged 6-15 years with the most wickets taken are considered.</li><li><strong>Veteran batter:</strong> Players aged 40-70 years with the most runs scored are considered.</li><li><strong>Veteran bowler:</strong> Players aged 40-70 years with the most wickets taken are considered. In case of a tie, bowling economy will be considered.</li><li><strong>Scorer of the year:</strong> Based on the number of ratings collected in 2026. In case of a tie, the average rating will be considered.</li><li><strong>Umpire of the year:</strong> Must be registered as an umpire in the community and as a match official. Total ratings and matches umpired in 2026 will be considered.</li><li><strong>Commentator of the year:</strong> Based on the number of ratings collected in 2026. In case of a tie, the average rating will be considered.</li><li><strong>Team of the year:</strong> Must be a verified team. Based on the highest number of matches won in 2026. In case of a tie, the win percentage will be considered.</li><li><strong>Livestreamer of the year:</strong> Based on the highest number of videos linked and the maximum use of score tickers.</li><li><strong>Ground of the year:</strong> Considers only leather ball matches of 10+ overs played in 2026, excludes community grounds, and is based on the total number of matches played.</li></ul><h4>Overall criteria</h4><ul><li>Limited overs matches with 10+ overs are considered. Only genuine matches.</li><li>All completed past matches with no deleted matches are considered.</li><li>Only verified players who have played in full grounds are considered.</li></ul></div></div>
+      <p class="cc-note">These awards are decided by your votes. Voting is open from 7 to 24 January 2027, on the CricHeroes app or the web. Nominees are the top performers of 2026 from verified, completed, authentic limited-overs matches. Age is counted on 31 December&nbsp;2026.</p>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="popularity-1" id="popularity-1-h"><span>Emerging batter</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="popularity-1" role="region" aria-labelledby="popularity-1-h" hidden><div class="crit"><p>Two awards: boys and girls.</p><ul><li>Nominees: the top run-scorers aged 6 to 15, in leather ball matches of at least 10&nbsp;overs</li></ul><p>If two are tied, the one with the higher batting average ranks&nbsp;higher.</p></div></div>
+      </div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="popularity-2" id="popularity-2-h"><span>Emerging bowler</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="popularity-2" role="region" aria-labelledby="popularity-2-h" hidden><div class="crit"><p>Two awards: boys and girls.</p><ul><li>Nominees: the top wicket-takers aged 6 to 15, in leather ball matches of at least 10&nbsp;overs</li></ul><p>If two are tied, the one with the better economy ranks&nbsp;higher.</p></div></div>
+      </div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="popularity-3" id="popularity-3-h"><span>Veteran batter</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="popularity-3" role="region" aria-labelledby="popularity-3-h" hidden><div class="crit"><p>Two awards: tennis ball and leather&nbsp;ball.</p><ul><li>Nominees: the top run-scorers aged 40 to&nbsp;70</li><li>Tennis ball: matches of at least 6 overs</li><li>Leather ball: matches of at least 10&nbsp;overs</li></ul><p>If two are tied, the one with the higher batting average ranks&nbsp;higher.</p></div></div>
+      </div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="popularity-4" id="popularity-4-h"><span>Veteran bowler</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="popularity-4" role="region" aria-labelledby="popularity-4-h" hidden><div class="crit"><p>Two awards: tennis ball and leather&nbsp;ball.</p><ul><li>Nominees: the top wicket-takers aged 40 to&nbsp;70</li><li>Tennis ball: matches of at least 6 overs</li><li>Leather ball: matches of at least 10&nbsp;overs</li></ul><p>If two are tied, the one with the better economy ranks&nbsp;higher.</p></div></div>
+      </div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="popularity-5" id="popularity-5-h"><span>Veteran all-rounder</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="popularity-5" role="region" aria-labelledby="popularity-5-h" hidden><div class="crit"><p>Two awards: tennis ball and leather&nbsp;ball.</p><ul><li>Nominees: players aged 40 to 70 with the most MVP points, batting and bowling in the same&nbsp;match</li><li>Tennis ball: matches of at least 6 overs</li><li>Leather ball: matches of at least 10&nbsp;overs</li></ul><p>If two are tied, the one with more total runs ranks higher. If they’re still tied, more total&nbsp;wickets.</p></div></div>
+      </div>
+      <p class="cc-note">These awards are decided by your votes. Voting is open from 7 to 24 January 2027, on the CricHeroes app or the web. Nominees are picked from verified 2026 data on&nbsp;CricHeroes.</p>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="popularity-6" id="popularity-6-h"><span>Scorer of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="popularity-6" role="region" aria-labelledby="popularity-6-h" hidden><div class="crit"><p>Nominees: the top scorers on the 2026 scorer&nbsp;leaderboard.</p></div></div>
+      </div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="popularity-7" id="popularity-7-h"><span>Umpire of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="popularity-7" role="region" aria-labelledby="popularity-7-h" hidden><div class="crit"><p>Nominees: the top umpires on the 2026 umpire&nbsp;leaderboard.</p></div></div>
+      </div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="popularity-8" id="popularity-8-h"><span>Commentator of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="popularity-8" role="region" aria-labelledby="popularity-8-h" hidden><div class="crit"><p>Nominees: the top commentators on the 2026 commentator&nbsp;leaderboard.</p></div></div>
+      </div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="popularity-9" id="popularity-9-h"><span>Ground of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="popularity-9" role="region" aria-labelledby="popularity-9-h" hidden><div class="crit"><p>Nominees: the top grounds on the 2026 ground&nbsp;leaderboard.</p></div></div>
+      </div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="popularity-10" id="popularity-10-h"><span>Live streamer of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="popularity-10" role="region" aria-labelledby="popularity-10-h" hidden><div class="crit"><p>Nominees: streamers with the most videos linked to matches in&nbsp;2026.</p><p>If two are tied, the one who used more score tickers ranks&nbsp;higher.</p></div></div>
       </div>
     </section>
     <section class="cc-group" id="BATTING" aria-labelledby="h-batting">
-      <h2 class="gala-head" id="h-batting"><span class="gala-head__text">Batter awards</span></h2>
-        <div class="card cc-acc">
+      <h2 class="gala-head" id="h-batting"><span class="gala-head__text">Batting</span></h2>
+      <p class="cc-note">These awards go to the best stats of 2026. Only verified players from completed, authentic limited-overs matches&nbsp;count.</p>
+      <div class="card cc-acc">
         <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="batting-1" id="batting-1-h"><span>Batter of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="batting-1" role="region" aria-labelledby="batting-1-h" hidden><div class="crit"><p>Most runs scored in 2026 are considered. If the number of runs are same, batting average has been considered.</p><h4>Overall criteria</h4><ul><li>Limited overs matches with 10+ overs are considered. Only genuine matches.</li><li>All completed past matches with no deleted matches are considered.</li><li>Only verified players who have played in full grounds are considered.</li></ul></div></div>
+        <div class="cc-acc__panel" id="batting-1" role="region" aria-labelledby="batting-1-h" hidden><div class="crit"><p>Most runs scored in 2026.</p><ul><li>Tennis ball (men): two awards, one for matches of 1 to 12 overs and one for matches of at least 13 overs. Minimum 6 players per&nbsp;team.</li><li>Leather ball (men and women): matches of at least 10 overs on a full&nbsp;ground</li></ul><p>If two players are tied on runs, the one with the higher batting average&nbsp;wins.</p></div></div>
       </div>
-        <div class="card cc-acc">
+      <div class="card cc-acc">
         <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="batting-2" id="batting-2-h"><span>Most hundreds</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="batting-2" role="region" aria-labelledby="batting-2-h" hidden><div class="crit"><p>Most centuries scored in 2026 are considered.</p><h4>Overall criteria</h4><ul><li>Limited overs matches with 10+ overs are considered. Only genuine matches.</li><li>All completed past matches with no deleted matches are considered.</li><li>Only verified players who have played in full grounds are considered.</li></ul></div></div>
+        <div class="cc-acc__panel" id="batting-2" role="region" aria-labelledby="batting-2-h" hidden><div class="crit"><p>Most hundreds scored in 2026.</p><ul><li>Tennis ball (men): matches of at least 6&nbsp;overs</li><li>Leather ball (men): matches of at least 10&nbsp;overs</li></ul><p>If two players are tied, the one with the higher batting average&nbsp;wins.</p></div></div>
       </div>
-        <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="batting-3" id="batting-3-h"><span>Emerging batter of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="batting-3" role="region" aria-labelledby="batting-3-h" hidden><div class="crit"><p>Only leather ball players between the age 6-15 years with most runs scored are considered.</p><h4>Overall criteria</h4><ul><li>Limited overs matches with 10+ overs are considered. Only genuine matches.</li><li>All completed past matches with no deleted matches are considered.</li><li>Only verified players who have played in full grounds are considered.</li></ul></div></div>
-      </div>
-        <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="batting-4" id="batting-4-h"><span>Veteran batter of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="batting-4" role="region" aria-labelledby="batting-4-h" hidden><div class="crit"><p>Players between the age 40-70 years with most runs scored are considered.</p><h4>Overall criteria</h4><ul><li>Limited overs matches with 10+ overs are considered. Only genuine matches.</li><li>All completed past matches with no deleted matches are considered.</li><li>Only verified players who have played in full grounds are considered.</li></ul></div></div>
-      </div>
-        <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="batting-5" id="batting-5-h"><span>Batter hall of fame</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="batting-5" role="region" aria-labelledby="batting-5-h" hidden><div class="crit"><h4>Overall criteria</h4><p>Players with most runs throughout their career are considered.*</p><p>*Players who have been in the Hall of Fame category previously are not considered.</p></div></div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="batting-3" id="batting-3-h"><span>Hall of Fame: Batting</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="batting-3" role="region" aria-labelledby="batting-3-h" hidden><div class="crit"><p>Most career runs.</p><p>Hall of Fame honours careers on CricHeroes, across all formats. Up to 3 players are inducted in each. Players already in the Hall of Fame can’t be inducted again. The final selection is made by the CricHeroes&nbsp;team.</p></div></div>
       </div>
     </section>
     <section class="cc-group" id="BOWLING" aria-labelledby="h-bowling">
-      <h2 class="gala-head" id="h-bowling"><span class="gala-head__text">Bowler awards</span></h2>
-        <div class="card cc-acc">
+      <h2 class="gala-head" id="h-bowling"><span class="gala-head__text">Bowling</span></h2>
+      <p class="cc-note">These awards go to the best stats of 2026. Only verified players from completed, authentic limited-overs matches&nbsp;count.</p>
+      <div class="card cc-acc">
         <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="bowling-1" id="bowling-1-h"><span>Bowler of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="bowling-1" role="region" aria-labelledby="bowling-1-h" hidden><div class="crit"><p>Most wickets taken in 2026 are considered. If the number of wickets are same, bowling economy has been considered.</p><h4>Overall criteria</h4><ul><li>Limited overs matches with 10+ overs are considered. Only genuine matches.</li><li>All completed past matches with no deleted matches are considered.</li><li>Only verified players who have played in full grounds are considered.</li></ul></div></div>
+        <div class="cc-acc__panel" id="bowling-1" role="region" aria-labelledby="bowling-1-h" hidden><div class="crit"><p>Most wickets taken in 2026.</p><ul><li>Tennis ball (men): two awards, one for matches of 1 to 12 overs and one for matches of at least 13 overs. Minimum 6 players per&nbsp;team.</li><li>Leather ball (men and women): matches of at least 10 overs on a full&nbsp;ground</li></ul><p>If two players are tied on wickets, the one with the better economy&nbsp;wins.</p></div></div>
       </div>
-        <div class="card cc-acc">
+      <div class="card cc-acc">
         <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="bowling-2" id="bowling-2-h"><span>Most five-wicket hauls</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="bowling-2" role="region" aria-labelledby="bowling-2-h" hidden><div class="crit"><p>The most number of 5-wicket hauls in 2026 are considered. If the number of 5-wicket hauls is same, most wickets in 2026 are considered.</p><h4>Overall criteria</h4><ul><li>Limited overs matches with 10+ overs are considered. Only genuine matches.</li><li>All completed past matches with no deleted matches are considered.</li><li>Only verified players who have played in full grounds are considered.</li></ul></div></div>
+        <div class="cc-acc__panel" id="bowling-2" role="region" aria-labelledby="bowling-2-h" hidden><div class="crit"><p>Most five-wicket hauls in 2026.</p><ul><li>Tennis ball (men): matches of at least 6&nbsp;overs</li><li>Leather ball (men): matches of at least 10&nbsp;overs</li></ul><p>If two players are tied, the one with more total wickets in 2026&nbsp;wins.</p></div></div>
       </div>
-        <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="bowling-3" id="bowling-3-h"><span>Emerging bowler of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="bowling-3" role="region" aria-labelledby="bowling-3-h" hidden><div class="crit"><p>Only leather ball players between the ages of 6-15 years with most wickets taken are considered.</p><h4>Overall criteria</h4><ul><li>Limited overs matches with 10+ overs are considered. Only genuine matches.</li><li>All completed past matches with no deleted matches are considered.</li><li>Only verified players who have played in full grounds are considered.</li></ul></div></div>
-      </div>
-        <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="bowling-4" id="bowling-4-h"><span>Veteran bowler of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="bowling-4" role="region" aria-labelledby="bowling-4-h" hidden><div class="crit"><p>Players between the ages of 40-70 with most wickets taken are considered. If the number of wickets are the same, bowling economy is considered.</p><h4>Overall criteria</h4><ul><li>Limited overs matches with 10+ overs are considered. Only genuine matches.</li><li>All completed past matches with no deleted matches are considered.</li><li>Only verified players who have played in full grounds are considered.</li></ul></div></div>
-      </div>
-        <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="bowling-5" id="bowling-5-h"><span>Bowler hall of Fame</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="bowling-5" role="region" aria-labelledby="bowling-5-h" hidden><div class="crit"><h4>Overall criteria</h4><p>Players with most wickets throughout their career are considered.*</p><p>*Players who have been in the Hall of Fame category previously are not considered.</p></div></div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="bowling-3" id="bowling-3-h"><span>Hall of Fame: Bowling</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="bowling-3" role="region" aria-labelledby="bowling-3-h" hidden><div class="crit"><p>Most career wickets.</p><p>Hall of Fame honours careers on CricHeroes, across all formats. Up to 3 players are inducted in each. Players already in the Hall of Fame can’t be inducted again. The final selection is made by the CricHeroes&nbsp;team.</p></div></div>
       </div>
     </section>
     <section class="cc-group" id="FIELDING" aria-labelledby="h-fielding">
-      <h2 class="gala-head" id="h-fielding"><span class="gala-head__text">Fielder awards</span></h2>
-        <div class="card cc-acc">
+      <h2 class="gala-head" id="h-fielding"><span class="gala-head__text">Fielding</span></h2>
+      <p class="cc-note">These awards go to the best stats of 2026. Only verified players from completed, authentic limited-overs matches&nbsp;count.</p>
+      <div class="card cc-acc">
         <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="fielding-1" id="fielding-1-h"><span>Wicket keeper of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="fielding-1" role="region" aria-labelledby="fielding-1-h" hidden><div class="crit"><p>Profiles that mention being a wicket-keeper and most dismissals, including stumpings, caught behind, and runouts in 2026 are considered.</p><h4>Overall criteria</h4><ul><li>Limited overs matches with 10+ overs are considered. Only genuine matches.</li><li>All completed past matches with no deleted matches are considered.</li><li>Only verified players who have played in full grounds are considered.</li></ul></div></div>
+        <div class="cc-acc__panel" id="fielding-1" role="region" aria-labelledby="fielding-1-h" hidden><div class="crit"><p>Most stumpings and caught behinds in&nbsp;2026.</p><ul><li>Tennis ball (men): matches of at least 6&nbsp;overs</li><li>Leather ball (men and women): matches of at least 10&nbsp;overs</li></ul><p>If two players are tied, the one with more dismissals per match&nbsp;wins.</p></div></div>
       </div>
-        <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="fielding-2" id="fielding-2-h"><span>Wicket keeper hall of fame</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="fielding-2" role="region" aria-labelledby="fielding-2-h" hidden><div class="crit"><h4>Overall criteria</h4><p>Players with most dismissals throughout their career are considered.*</p><p>*Players who have been in the Hall of Fame category previously are not considered.</p></div></div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="fielding-2" id="fielding-2-h"><span>Fielder of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="fielding-2" role="region" aria-labelledby="fielding-2-h" hidden><div class="crit"><p>Most catches and run-outs in 2026, not counting those as wicket&nbsp;keeper.</p><ul><li>All formats (men): tennis ball (at least 6 overs) and leather ball (at least 10 overs), counted&nbsp;together</li><li>Leather ball (women): matches of at least 10&nbsp;overs</li></ul><p>If two players are tied, the one with more dismissals per match&nbsp;wins.</p></div></div>
       </div>
-        <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="fielding-3" id="fielding-3-h"><span>Fielder of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="fielding-3" role="region" aria-labelledby="fielding-3-h" hidden><div class="crit"><p>Profiles without mention of 'Wicket Keeper' are eligible. The players with most outfield dismissals in 2026 are considered.</p><h4>Overall criteria</h4><ul><li>Limited overs matches with 10+ overs are considered. Only genuine matches.</li><li>All completed past matches with no deleted matches are considered.</li><li>Only verified players who have played in full grounds are considered.</li></ul></div></div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="fielding-3" id="fielding-3-h"><span>Hall of Fame: Wicket keeping</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="fielding-3" role="region" aria-labelledby="fielding-3-h" hidden><div class="crit"><p>Most career stumpings and caught&nbsp;behinds.</p><p>Hall of Fame honours careers on CricHeroes, across all formats. Up to 3 players are inducted in each. Players already in the Hall of Fame can’t be inducted again. The final selection is made by the CricHeroes&nbsp;team.</p></div></div>
       </div>
     </section>
-    <section class="cc-group" id="OTHER" aria-labelledby="h-other">
-      <h2 class="gala-head" id="h-other"><span class="gala-head__text">Other awards</span></h2>
-        <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="other-1" id="other-1-h"><span>All rounder of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="other-1" role="region" aria-labelledby="other-1-h" hidden><div class="crit"><p>Players who have batted and bowled in the same match, along with highest MVP in 2026, are considered.</p><h4>Overall criteria</h4><ul><li>Limited overs matches with 10+ overs are considered. Only genuine matches.</li><li>All completed past matches with no deleted matches are considered.</li><li>Only verified players who have played in full grounds are considered.</li></ul></div></div>
+    <section class="cc-group" id="OTHER" aria-labelledby="h-all-rounder">
+      <h2 class="gala-head" id="h-all-rounder"><span class="gala-head__text">All-rounder</span></h2>
+      <p class="cc-note">These awards go to the best stats of 2026. Only verified players from completed, authentic limited-overs matches&nbsp;count.</p>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="all-rounder-1" id="all-rounder-1-h"><span>All-rounder of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="all-rounder-1" role="region" aria-labelledby="all-rounder-1-h" hidden><div class="crit"><p>Most MVP points in 2026, batting and bowling in the same&nbsp;match.</p><ul><li>Tennis ball (men): two awards, one for matches of 1 to 12 overs and one for matches of at least 13 overs. Minimum 6 players per&nbsp;team.</li><li>Leather ball (men and women): matches of at least 10 overs on a full&nbsp;ground</li></ul><p>If two players are tied on MVP points, the one with more total runs wins. If they’re still tied, more total wickets&nbsp;wins.</p></div></div>
       </div>
-        <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="other-2" id="other-2-h"><span>All rounder hall of fame</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="other-2" role="region" aria-labelledby="other-2-h" hidden><div class="crit"><h4>Overall criteria</h4><p>Lifetime MVP as an all-rounder, having batted and bowled in the same match, are considered.*</p><p>*Players who have been in the Hall of Fame category previously are not considered.</p></div></div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="all-rounder-2" id="all-rounder-2-h"><span>Hall of Fame: All-rounder</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="all-rounder-2" role="region" aria-labelledby="all-rounder-2-h" hidden><div class="crit"><p>Most career MVP points, batting and bowling in the same&nbsp;match.</p><p>Hall of Fame honours careers on CricHeroes, across all formats. Up to 3 players are inducted in each. Players already in the Hall of Fame can’t be inducted again. The final selection is made by the CricHeroes&nbsp;team.</p></div></div>
       </div>
-        <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="other-3" id="other-3-h"><span>Veteran all rounder</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="other-3" role="region" aria-labelledby="other-3-h" hidden><div class="crit"><p>Players between the age 40-70 years with the highest total of batting and bowling MVP will be considered.</p><h4>Overall criteria</h4><ul><li>Limited overs matches with 10+ overs, no fake matches, are considered.</li><li>All completed past matches with no deleted matches are considered.</li><li>Only verified players who have played in full grounds are considered.</li></ul></div></div>
+    </section>
+    <section class="cc-group" id="COMMUNITY" aria-labelledby="h-community">
+      <h2 class="gala-head" id="h-community"><span class="gala-head__text">Community</span></h2>
+      <p class="cc-note">These awards go to the best stats of&nbsp;2026.</p>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="community-1" id="community-1-h"><span>Captain of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="community-1" role="region" aria-labelledby="community-1-h" hidden><div class="crit"><p>Most matches won as captain in 2026.</p><ul><li>All formats (men): tennis ball (at least 6 overs) and leather ball (at least 10 overs), counted&nbsp;together</li><li>At least 100 matches as captain</li></ul><p>If two captains are tied, the one with the higher win percentage&nbsp;wins.</p></div></div>
       </div>
-        <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="other-4" id="other-4-h"><span>Most live streamed tournament</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="other-4" role="region" aria-labelledby="other-4-h" hidden><div class="crit"><h4>Overall criteria</h4><ul><li>Tournaments that started and ended in 2026 are considered.</li><li>Min 8 teams and most number of matches played are considered.</li><li>100% matches scored should be live streamed.</li></ul></div></div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="community-2" id="community-2-h"><span>Team of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="community-2" role="region" aria-labelledby="community-2-h" hidden><div class="crit"><p>Most matches won in 2026. Two awards: tennis ball and leather&nbsp;ball.</p><ul><li>Tennis ball: matches of at least 6 overs</li><li>Leather ball: matches of at least 10&nbsp;overs</li></ul><p>If two teams are tied, the one with the higher win percentage&nbsp;wins.</p></div></div>
       </div>
-        <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="other-5" id="other-5-h"><span>Team of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="other-5" role="region" aria-labelledby="other-5-h" hidden><div class="crit"><h4>Overall criteria</h4><p>Teams with a minimum of 100 matches and the highest win percentage are considered.</p></div></div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="community-3" id="community-3-h"><span>Organiser of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="community-3" role="region" aria-labelledby="community-3-h" hidden><div class="crit"><p>Most tournaments organised that ended in&nbsp;2026.</p><ul><li>A tournament counts if it ended in 2026 and ran for 2 to 366&nbsp;days</li><li>At least 6 matches and 4 teams</li></ul></div></div>
       </div>
-        <div class="card cc-acc">
-        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="other-6" id="other-6-h"><span>Captain of the year</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
-        <div class="cc-acc__panel" id="other-6" role="region" aria-labelledby="other-6-h" hidden><div class="crit"><h4>Overall criteria</h4><p>The highest win percentage as a captain with a minimum of 100 matches led in 2026 are considered.</p></div></div>
+      <div class="card cc-acc">
+        <button class="cc-acc__head" type="button" aria-expanded="false" aria-controls="community-4" id="community-4-h"><span>Most popular tournament</span><img src="../assets/img/dc3548483a0064e2.svg" alt="" width="24" height="24"></button>
+        <div class="cc-acc__panel" id="community-4" role="region" aria-labelledby="community-4-h" hidden><div class="crit"><p>The tournament with the most views on&nbsp;CricHeroes.</p><ul><li>Ended in 2026, and ran for 2 to 366 days</li><li>At least 10 matches and 4 teams</li><li>Final played and completed</li></ul></div></div>
       </div>
     </section>
   </main>

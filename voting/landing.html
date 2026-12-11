@@ -51,12 +51,12 @@
 
   <!-- Quick links -->
   <nav class="quick-links" aria-label="Awards sections">
-    <!-- Popularity tile changes by situation (content doc). ?state=before | voted | closed; default is voting open. Closed: no tile. -->
+    <!-- Popularity tile changes by situation (content doc). ?state=before | logged-in | other-device | voted | closed; default is voting open, not logged in. Logged in and other device show the voting-open tile. Closed: no tile. -->
     <a class="card tile tile--wide" href="popularity-categories.html" data-when="before">
       <span class="icon-badge"><img src="../assets/img/384617319700598a.svg" alt=""></span>
       <span class="tile__text">
         <span class="label-l c-high">Popularity Awards</span>
-        <span class="label-s c-medium">Your favourites are in. Meet the nominees across 10&nbsp;categories.</span>
+        <span class="label-s c-medium">Your favourites are in. Meet the nominees across 15&nbsp;categories.</span>
       </span>
       <span class="link-gold">See nominees</span>
       <img class="ring ring--110" src="../assets/img/a8b7f2d8187360e1.svg" alt="">
@@ -66,7 +66,7 @@
       <span class="icon-badge"><img src="../assets/img/384617319700598a.svg" alt=""></span>
       <span class="tile__text">
         <span class="label-l c-high">Popularity Awards</span>
-        <span class="label-s c-medium">Your vote decides the winner. Pick your favourites across 10&nbsp;categories.</span>
+        <span class="label-s c-medium">Your vote decides the winner. Pick your favourites across 15&nbsp;categories.</span>
       </span>
       <span class="link-gold">Vote now</span>
       <img class="ring ring--110" src="../assets/img/a8b7f2d8187360e1.svg" alt="">
@@ -119,7 +119,7 @@
         <div class="update-card__text">
           <p class="update-card__meta"><span class="tag">New</span><span class="label-s c-medium">December&nbsp;2026</span></p>
           <h3 class="label-l c-high">Popularity voting opens on 7&nbsp;January&nbsp;2027</h3>
-          <p class="label-s c-medium">Vote for your favourite players and community heroes across 10 categories, from 7 to 24&nbsp;January&nbsp;2027. You get one vote in each category, on the CricHeroes app or the&nbsp;web.</p>
+          <p class="label-s c-medium">Vote for your favourite players and community heroes across 15 categories, from 7 to 24&nbsp;January&nbsp;2027. You get one vote in each category, on the CricHeroes app or the&nbsp;web.</p>
         </div>
         <a class="btn-gold btn-gold--block" href="popularity-categories.html">See nominees</a>
         <img class="ring ring--150 t-dark" src="../assets/img/fc52ad1ad9e31a7b.svg" alt="">
@@ -130,9 +130,9 @@
       <article class="card update-card" data-when="open voted">
         <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
         <div class="update-card__text">
-          <p class="update-card__meta"><span class="tag">Live</span><span class="label-s c-medium">7&nbsp;Jan&nbsp;2027</span></p>
+          <p class="update-card__meta"><span class="tag">Live</span><span class="label-s c-medium">7&nbsp;January&nbsp;2027</span></p>
           <h3 class="label-l c-high">Popularity voting is now open</h3>
-          <p class="label-s c-medium">Your vote decides the winner. Pick your favourites across 10 categories before voting closes on 24&nbsp;January&nbsp;2027. You get one vote in each category, on the CricHeroes app or the&nbsp;web.</p>
+          <p class="label-s c-medium">Your vote decides the winner. Pick your favourites across 15 categories before voting closes on 24&nbsp;January&nbsp;2027. You get one vote in each category, on the CricHeroes app or the&nbsp;web.</p>
         </div>
         <a class="btn-gold btn-gold--block" href="popularity-categories.html">Vote now</a>
         <img class="ring ring--150 t-dark" src="../assets/img/fc52ad1ad9e31a7b.svg" alt="">
@@ -143,7 +143,7 @@
       <article class="card update-card" data-when="closed">
         <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
         <div class="update-card__text">
-          <p class="update-card__meta"><span class="tag">Voting closed</span><span class="label-s c-medium">24&nbsp;Jan&nbsp;2027</span></p>
+          <p class="update-card__meta"><span class="tag">Voting closed</span><span class="label-s c-medium">24&nbsp;January&nbsp;2027</span></p>
           <h3 class="label-l c-high">Thank you for voting</h3>
           <p class="label-s c-medium">Voting is now closed. Winners will be announced on 27&nbsp;January.</p>
         </div>
@@ -300,6 +300,7 @@
   // written for that situation. On the live site the server renders the right ones.
   $(function () {
     var state = (window.DESIGN && window.DESIGN.params.get('state')) || 'open';
+    // Content doc: "voting open, logged in" and "voted earlier on another device" show the same tile as voting open
     if (!/^(before|open|voted|closed)$/.test(state)) state = 'open';
     $('[data-when]').filter(function () { return $(this).attr('data-when').split(' ').indexOf(state) === -1; }).remove();
     if (state === 'closed') $('.quick-links').addClass('quick-links--pair');
