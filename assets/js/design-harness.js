@@ -1,4 +1,5 @@
-// Design copies only: stands in for the server, the login cookie and the app bridge, so every state can be seen offline.
+// Design copies only: stands in for the server, the login cookie and the app, so every state can be seen offline.
+// It is not part of the site: the real page code is jQuery in assets/js/awards-common.js and in each page.
 // Load it first in <head>:  <script>window.__DESIGN__ = {loggedIn: false, poll: []};</script><script src="../assets/js/design-harness.js"></script>
 //
 // URL parameters
@@ -71,32 +72,9 @@
     note(action, (labels[action] || 'sent to the app') + ': ' + message);
   }
 
-  // App bridge, same calls as the 2025 pages.
+  // Stand-ins for the app: handleWebviewActions (assets/js/awards-common.js, unchanged from 2025) calls these.
   window.Android = {webViewHandler: function (json) { appEvent(JSON.parse(json)); }};
   window.webkit = {messageHandlers: {specialWebViewMessageHandlers: {postMessage: appEvent}}};
-  window.sendToApp = function (action, data) {
-    var payload = {action: action, data: data || {}};
-    if (platform === 'android') window.Android.webViewHandler(JSON.stringify(payload));
-    else if (platform === 'ios') window.webkit.messageHandlers.specialWebViewMessageHandlers.postMessage(payload);
-  };
-
-  // Back: in the app it closes the web view on the landing page, elsewhere it goes back.
-  window.goBack = function (isLanding) {
-    if (isLanding && platform !== 'web') { window.sendToApp('back-to-app', {message: 'Back tapped on the awards landing'}); return; }
-    if (window.history.length > 1) window.history.back();
-    else note('back', 'no earlier page in this tab; on the live site this returns to the previous screen');
-  };
-
-  // Share: app → native share sheet; web → browser share sheet, or copy the link.
-  window.shareLink = function (text, url) {
-    url = url || window.location.href;
-    if (platform !== 'web') { window.sendToApp('share-content', {message: text + ' ' + url}); return; }
-    if (navigator.share && /Mobi/i.test(navigator.userAgent)) { navigator.share({text: text, url: url}).catch(function () {}); return; }
-    (navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + url) : Promise.resolve()).finally(function () {
-      if (window.showToast) window.showToast('Link copied to clipboard!');
-      else note('share', 'Link copied to clipboard!');
-    });
-  };
 
   if (config.loggedIn) {
     Object.defineProperty(document, 'cookie', {get: function () { return 'user=12345'; }, set: function () {}});
@@ -130,7 +108,11 @@
   // DOMContentLoaded, not load: slow images can hold load back.
   document.addEventListener('DOMContentLoaded', function () {
     var name = params.get('event');
-    var fn = name && ((window.DESIGN_EVENTS || {})[name] || EVENTS[name]);
-    if (fn) setTimeout(fn, 600);
+    if (!name) return;
+    // Looked up after the delay: page scripts add their events in jQuery's ready, which runs after this.
+    setTimeout(function () {
+      var fn = (window.DESIGN_EVENTS || {})[name] || EVENTS[name];
+      if (fn) fn();
+    }, 600);
   });
 })();

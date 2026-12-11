@@ -236,6 +236,28 @@
   </footer>
 </div>
 
-<script src="../assets/js/carousel.js"></script>
+<!-- Libraries: the same ones the 2025 pages use (jQuery 3.7.1, Slick 1.8) -->
+<script src="../assets/js/jquery-min.js"></script>
+<script src="../assets/js/slick.js"></script>
+<script src="../assets/js/awards-common.js"></script>
+<script>
+  // Sliders: Slick, set up as in 2025 (one slide at a time, dots, no arrows).
+  // rows: 0 stops Slick from wrapping each slide in extra divs. The winners' words slider plays by itself, as in 2025.
+  $(function () {
+    $('.carousel').each(function () {
+      var $slider = $(this);
+      $slider.slick({
+        infinite: false,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: false,
+        dots: true,
+        rows: 0,
+        autoplay: $slider.data('carousel') === 'words',
+        appendDots: $('[data-dots="' + $slider.data('carousel') + '"]')
+      });
+    });
+  });
+</script>
 </body>
 </html>

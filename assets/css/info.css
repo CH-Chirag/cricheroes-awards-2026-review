@@ -40,13 +40,8 @@
 .faq__item.is-open .faq__chev { transform: rotate(180deg); }
 
 /* Answer: grid-rows trick animates to the content height; reduced motion is handled in awards-2026.css. */
-.faq__a {
-  display: grid; grid-template-rows: 0fr;
-  visibility: hidden;
-  transition: grid-template-rows .25s ease, visibility 0s linear .25s;
-}
-.faq__item.is-open .faq__a { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .25s ease, visibility 0s; }
-.faq__a-inner { overflow: hidden; min-height: 0; }
+/* Answers slide open and shut with jQuery slideDown / slideUp (as in 2025) */
+.faq__a { display: none; }
 .faq__a-body {
   padding: 0 52px 16px 16px;    /* text column lines up with the question (24 px chevron + 12 gap on the right) */
   display: flex; flex-direction: column; gap: 8px;

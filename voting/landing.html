@@ -291,18 +291,39 @@
   </footer>
 </div>
 
+<!-- Libraries: the same ones the 2025 pages use (jQuery 3.7.1, Slick 1.8) -->
+<script src="../assets/js/jquery-min.js"></script>
+<script src="../assets/js/slick.js"></script>
+<script src="../assets/js/awards-common.js"></script>
 <script>
-  // Situation: ?state=before | voted | closed (default: voting open). Keeps only the tile and update card written for it.
-  (function () {
+  // Design copies only: ?state=before | voted | closed (default: voting open) keeps the tile and update card
+  // written for that situation. On the live site the server renders the right ones.
+  $(function () {
     var state = (window.DESIGN && window.DESIGN.params.get('state')) || 'open';
     if (!/^(before|open|voted|closed)$/.test(state)) state = 'open';
-    document.querySelectorAll('[data-when]').forEach(function (el) {
-      if (el.getAttribute('data-when').split(' ').indexOf(state) === -1) el.remove();
-    });
-    if (state === 'closed') document.querySelector('.quick-links').classList.add('quick-links--pair');
-  })();
+    $('[data-when]').filter(function () { return $(this).attr('data-when').split(' ').indexOf(state) === -1; }).remove();
+    if (state === 'closed') $('.quick-links').addClass('quick-links--pair');
+  });
 </script>
-<script src="../assets/js/carousel.js"></script>
+<script>
+  // Sliders: Slick, set up as in 2025 (one slide at a time, dots, no arrows).
+  // rows: 0 stops Slick from wrapping each slide in extra divs. The winners' words slider plays by itself, as in 2025.
+  $(function () {
+    $('.carousel').each(function () {
+      var $slider = $(this);
+      $slider.slick({
+        infinite: false,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: false,
+        dots: true,
+        rows: 0,
+        autoplay: $slider.data('carousel') === 'words',
+        appendDots: $('[data-dots="' + $slider.data('carousel') + '"]')
+      });
+    });
+  });
+</script>
 <script src="../assets/js/event.js"></script>
 </body>
 </html>

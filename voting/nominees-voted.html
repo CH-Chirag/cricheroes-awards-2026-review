@@ -42,7 +42,7 @@
       </div>
       <div class="poll">
         <p class="poll__count">4550 <span>Votes</span></p>
-        <div class="poll__bar" role="img" aria-label="18% of votes"><span class="poll__fill" style="width: 18%"></span></div>
+        <div class="poll__bar" id="votePoll_n3_1" role="img" aria-label="18% of votes"><span class="fill poll__fill" data-percentage="18"></span></div>
       </div>
       <span class="voted-badge" role="img" aria-label="Your vote"><img src="../assets/img/afd0b8e949d6ad93.svg" alt=""></span>
     </li>
@@ -57,7 +57,7 @@
       </div>
       <div class="poll">
         <p class="poll__count">5000 <span>Votes</span></p>
-        <div class="poll__bar" role="img" aria-label="19% of votes"><span class="poll__fill" style="width: 19%"></span></div>
+        <div class="poll__bar" id="votePoll_n3_0" role="img" aria-label="19% of votes"><span class="fill poll__fill" data-percentage="19"></span></div>
       </div>
     </li>
     <li class="card nominee" id="voteBox_n3_2">
@@ -71,7 +71,7 @@
       </div>
       <div class="poll">
         <p class="poll__count">0 <span>Votes</span></p>
-        <div class="poll__bar" role="img" aria-label="0% of votes"><span class="poll__fill" style="width: 0%"></span></div>
+        <div class="poll__bar" id="votePoll_n3_2" role="img" aria-label="0% of votes"><span class="fill poll__fill" data-percentage="0"></span></div>
       </div>
     </li>
     <li class="card nominee" id="voteBox_n3_3">
@@ -85,7 +85,7 @@
       </div>
       <div class="poll">
         <p class="poll__count">3650 <span>Votes</span></p>
-        <div class="poll__bar" role="img" aria-label="14% of votes"><span class="poll__fill" style="width: 14%"></span></div>
+        <div class="poll__bar" id="votePoll_n3_3" role="img" aria-label="14% of votes"><span class="fill poll__fill" data-percentage="14"></span></div>
       </div>
     </li>
     <li class="card nominee" id="voteBox_n3_4">
@@ -99,7 +99,7 @@
       </div>
       <div class="poll">
         <p class="poll__count">3200 <span>Votes</span></p>
-        <div class="poll__bar" role="img" aria-label="12% of votes"><span class="poll__fill" style="width: 12%"></span></div>
+        <div class="poll__bar" id="votePoll_n3_4" role="img" aria-label="12% of votes"><span class="fill poll__fill" data-percentage="12"></span></div>
       </div>
     </li>
     <li class="card nominee" id="voteBox_n3_5">
@@ -112,7 +112,7 @@
       </div>
       <div class="poll">
         <p class="poll__count">2750 <span>Votes</span></p>
-        <div class="poll__bar" role="img" aria-label="11% of votes"><span class="poll__fill" style="width: 11%"></span></div>
+        <div class="poll__bar" id="votePoll_n3_5" role="img" aria-label="11% of votes"><span class="fill poll__fill" data-percentage="11"></span></div>
       </div>
     </li>
     <li class="card nominee" id="voteBox_n3_6">
@@ -126,7 +126,7 @@
       </div>
       <div class="poll">
         <p class="poll__count">2300 <span>Votes</span></p>
-        <div class="poll__bar" role="img" aria-label="9% of votes"><span class="poll__fill" style="width: 9%"></span></div>
+        <div class="poll__bar" id="votePoll_n3_6" role="img" aria-label="9% of votes"><span class="fill poll__fill" data-percentage="9"></span></div>
       </div>
     </li>
     <li class="card nominee" id="voteBox_n3_7">
@@ -140,7 +140,7 @@
       </div>
       <div class="poll">
         <p class="poll__count">1850 <span>Votes</span></p>
-        <div class="poll__bar" role="img" aria-label="7% of votes"><span class="poll__fill" style="width: 7%"></span></div>
+        <div class="poll__bar" id="votePoll_n3_7" role="img" aria-label="7% of votes"><span class="fill poll__fill" data-percentage="7"></span></div>
       </div>
     </li>
     <li class="card nominee" id="voteBox_n3_8">
@@ -154,7 +154,7 @@
       </div>
       <div class="poll">
         <p class="poll__count">1400 <span>Votes</span></p>
-        <div class="poll__bar" role="img" aria-label="5% of votes"><span class="poll__fill" style="width: 5%"></span></div>
+        <div class="poll__bar" id="votePoll_n3_8" role="img" aria-label="5% of votes"><span class="fill poll__fill" data-percentage="5"></span></div>
       </div>
     </li>
     <li class="card nominee" id="voteBox_n3_9">
@@ -168,11 +168,23 @@
       </div>
       <div class="poll">
         <p class="poll__count">950 <span>Votes</span></p>
-        <div class="poll__bar" role="img" aria-label="4% of votes"><span class="poll__fill" style="width: 4%"></span></div>
+        <div class="poll__bar" id="votePoll_n3_9" role="img" aria-label="4% of votes"><span class="fill poll__fill" data-percentage="4"></span></div>
       </div>
     </li>
     </ul>
   </main>
 </div>
+<!-- Libraries: the same ones the 2025 pages use (jQuery 3.7.1, Barfiller 1.0.1) -->
+<script src="../assets/js/jquery-min.js"></script>
+<script src="../assets/js/jquery.barfiller.js"></script>
+<script src="../assets/js/awards-common.js"></script>
+<script>
+  // Vote bars: Barfiller, as in 2025 (the vote count sits above the bar, so its tooltip is off)
+  $(document).ready(function () {
+    $('.poll__bar').each(function () {
+      $(this).barfiller({barColor: 'var(--gold)', tooltip: false, duration: 600});
+    });
+  });
+</script>
 </body>
 </html>

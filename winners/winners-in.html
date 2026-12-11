@@ -8,6 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CricHeroes Awards 2026 - Recognising the Grassroots Cricketers and Community</title>
 <meta name="description" content="Celebrating cricket's unsung heroes. Join us for CricHeroes Awards 2026 honouring grassroots cricketers and their community contributions.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.css">
 <link rel="stylesheet" href="../assets/css/awards-2026.css">
 <link rel="stylesheet" href="../assets/css/winners.css">
 </head>
@@ -21,7 +22,7 @@
   <header class="app-bar">
     <button class="app-bar__back" type="button" data-back onclick="goBack()" aria-label="Back"><i></i></button>
     <h1 class="app-bar__title">Winners of 2026</h1>
-    <a class="app-bar__trail app-bar__trail--info" href="selection-criteria.html#popularity" data-criteria aria-label="How winners are chosen"><img src="../assets/img/35e207e94a15bfae.svg" alt=""></a>
+    <a class="app-bar__trail app-bar__trail--info" href="selection-criteria.html#popularity" id="selectionCriteria" data-criteria aria-label="How winners are chosen"><img src="../assets/img/35e207e94a15bfae.svg" alt=""></a>
   </header>
 
   <p class="region-head"><span class="region-head__text">India</span></p>
@@ -285,8 +286,8 @@
 </div>
 
 <!-- W05.4 Winner modal -->
-<div class="scrim scrim--winner" id="winner-scrim">
-  <div class="winner-modal" id="winner-modal" role="dialog" aria-modal="true" aria-labelledby="winner-modal-title">
+<div id="winner-modal" class="modal modal--bare">
+  <div class="winner-modal" role="dialog" aria-modal="true" aria-labelledby="winner-modal-title">
     <h2 class="winner-modal__title gold-text" id="winner-modal-title"><span data-m="rank">Winner of</span><br>CricHeroes Awards 2026</h2>
     <p class="gala-head"><span class="gala-head__text" data-m="award"></span></p>
     <div class="winner-modal__photo">
@@ -321,6 +322,10 @@
   </div>
 </div>
 
+<!-- Libraries: the same ones the 2025 pages use (jQuery 3.7.1, jQuery Modal 0.9.1) -->
+<script src="../assets/js/jquery-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.js"></script>
+<script src="../assets/js/awards-common.js"></script>
 <script src="../assets/js/winners.js"></script>
 </body>
 </html>

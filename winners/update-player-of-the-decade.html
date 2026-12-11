@@ -27,7 +27,7 @@
   <header class="app-bar">
     <button class="app-bar__back" type="button" data-back onclick="goBack()" aria-label="Back"><i></i></button>
     <h1 class="app-bar__title">Latest updates</h1>
-    <button class="app-bar__share" type="button" data-share onclick="shareLink('Introducing Player of the Decade, a new CricHeroes award for the players who have been with us every season since 2017.', 'https://cricheroes.com/awards')" aria-label="Share"><i></i></button>
+    <button class="app-bar__share" type="button" data-share onclick="shareLinkFunction()" aria-label="Share"><i></i></button>
   </header>
 
   <article class="article">
@@ -49,5 +49,17 @@
     <a class="btn-gold btn-gold--block" href="categories.html">See categories and criteria</a>
   </article>
 </div>
+<!-- Libraries: the same ones the 2025 pages use (jQuery 3.7.1) -->
+<script src="../assets/js/jquery-min.js"></script>
+<script src="../assets/js/awards-common.js"></script>
+<script>
+  // Share: same function name as 2025; the fallbacks live in awards-common.js
+  async function shareLinkFunction() {
+    const shareTitle = "CricHeroes Awards 2026 – Player of the Decade";
+    const commonShareText = "Introducing Player of the Decade, a new CricHeroes award for the players who have been with us every season since 2017.";
+    const shareLink = "https://cricheroes.com/awards";
+    return shareContent(shareTitle, commonShareText, shareLink);
+  }
+</script>
 </body>
 </html>

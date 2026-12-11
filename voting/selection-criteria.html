@@ -126,29 +126,41 @@
   </main>
 </div>
 
+<!-- Libraries: the same ones the 2025 pages use (jQuery 3.7.1) -->
+<script src="../assets/js/jquery-min.js"></script>
+<script src="../assets/js/awards-common.js"></script>
 <script>
-// As in 2025: links like selection-criteria.html#BATTING scroll to that group.
-document.addEventListener('DOMContentLoaded', function () {
-  var target = location.hash && document.getElementById(location.hash.slice(1));
-  if (target) setTimeout(function () { target.scrollIntoView({behavior: 'smooth'}); }, 300);
-});
-</script>
-<script>
-// List rows open one at a time (as in 2025).
-document.addEventListener('click', function (event) {
-  var head = event.target.closest('.cc-acc__head');
-  if (!head) return;
-  var open = head.getAttribute('aria-expanded') === 'true';
-  var list = head.closest('.cc-list, .cc-group');
-  list.querySelectorAll('.cc-acc__head[aria-expanded="true"]').forEach(function (other) {
-    other.setAttribute('aria-expanded', 'false');
-    document.getElementById(other.getAttribute('aria-controls')).hidden = true;
+  $(document).ready(function () {
+    // List rows: one open at a time, sliding open and shut (as in 2025)
+    $('.cc-acc__panel').removeAttr('hidden').hide();
+    $('.cc-acc__head').on('click', function () {
+      var $head = $(this), $panel = $('#' + $head.attr('aria-controls'));
+      if ($head.attr('aria-expanded') === 'true') {
+        $head.attr('aria-expanded', 'false');
+        $panel.slideUp();
+      } else {
+        $head.closest('.cc-list, .cc-group').find('.cc-acc__head[aria-expanded="true"]').each(function () {
+          $(this).attr('aria-expanded', 'false');
+          $('#' + $(this).attr('aria-controls')).slideUp();
+        });
+        $head.attr('aria-expanded', 'true');
+        $panel.slideDown();
+      }
+      return false;
+    });
   });
-  if (!open) {
-    head.setAttribute('aria-expanded', 'true');
-    document.getElementById(head.getAttribute('aria-controls')).hidden = false;
-  }
-});
+  $(document).ready(function () {
+    // As in 2025: a link like selection-criteria.html#batting scrolls to that group
+    setTimeout(() => {
+      const targetId = window.location.hash.substring(1);
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        targetElement.scrollIntoView({
+          behavior: 'smooth'
+        });
+      }
+    }, 500);
+  });
 </script>
 </body>
 </html>

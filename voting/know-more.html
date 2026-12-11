@@ -27,7 +27,7 @@
   <header class="app-bar">
     <button class="app-bar__back" type="button" data-back onclick="goBack()" aria-label="Back"><i></i></button>
     <h1 class="app-bar__title">How the Awards work</h1>
-    <button class="app-bar__share" type="button" data-share onclick="shareLink('Got questions? Here’s a clear guide on how to participate, vote, qualify and win at the CricHeroes Awards 2026. Everything you need to know, in one place.', 'https://cricheroes.com/awards/know-more')" aria-label="Share"><i></i></button>
+    <button class="app-bar__share" type="button" data-share onclick="shareLinkFunction()" aria-label="Share"><i></i></button>
   </header>
 
   <!-- Questions: one open at a time -->
@@ -124,28 +124,38 @@
   </section>
 </div>
 
+<!-- Libraries: the same ones the 2025 pages use (jQuery 3.7.1) -->
+<script src="../assets/js/jquery-min.js"></script>
+<script src="../assets/js/awards-common.js"></script>
 <script>
-  // Accordion: one answer open at a time; each question is a button with aria-expanded.
-  (function () {
-    var items = Array.prototype.slice.call(document.querySelectorAll('[data-faq] .faq__item'));
-    function setOpen(item, open) {
-      item.classList.toggle('is-open', open);
-      item.querySelector('.faq__btn').setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-    items.forEach(function (item) {
-      item.querySelector('.faq__btn').addEventListener('click', function () {
-        var willOpen = !item.classList.contains('is-open');
-        items.forEach(function (other) { if (other !== item) setOpen(other, false); });
-        setOpen(item, willOpen);
-      });
+  // Share: same function name as 2025; the fallbacks live in awards-common.js
+  async function shareLinkFunction() {
+    const shareTitle = "CricHeroes Awards 2026 – How the Awards work";
+    const commonShareText = "Got questions? Here’s a clear guide on how to participate, vote, qualify and win at the CricHeroes Awards 2026. Everything you need to know, in one place.";
+    const shareLink = "https://cricheroes.com/awards/know-more";
+    return shareContent(shareTitle, commonShareText, shareLink);
+  }
+</script>
+<script>
+  // FAQ accordion: one answer open at a time, sliding open and shut (as in 2025)
+  $(document).ready(function () {
+    $('.faq__a').hide();
+    $('.faq__btn').on('click', function () {
+      var $item = $(this).closest('.faq__item');
+      if ($item.hasClass('is-open')) {
+        $item.removeClass('is-open').find('.faq__a').slideUp();
+        $(this).attr('aria-expanded', 'false');
+      } else {
+        $('.faq__item.is-open').removeClass('is-open').find('.faq__a').slideUp();
+        $('.faq__btn').attr('aria-expanded', 'false');
+        $item.addClass('is-open').find('.faq__a').slideDown();
+        $(this).attr('aria-expanded', 'true');
+      }
+      return false;
     });
-    window.openFaq = function (index) {
-      var item = items[index];
-      if (!item || item.classList.contains('is-open')) return;
-      item.querySelector('.faq__btn').click();
-      item.scrollIntoView({block: 'nearest'});
-    };
-  })();
+  });
+  // Design copies only: ?event=open opens the first answer
+  window.openFaq = function (index) { $('.faq__item').eq(index).not('.is-open').find('.faq__btn').trigger('click'); };
 </script>
 </body>
 </html>

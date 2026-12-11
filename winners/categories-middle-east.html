@@ -25,7 +25,7 @@
   <header class="app-bar">
     <button class="app-bar__back" type="button" data-back onclick="goBack()" aria-label="Back"><i></i></button>
     <h1 class="app-bar__title">Categories &amp; criteria</h1>
-    <button class="cc-share" type="button" data-share aria-label="Share" onclick="shareLink(&#x27;Check out CricHeroes Awards 2026 categories for the Middle East: Batter of the year, Most hundreds, Emerging batter, Veteran and Hall of fame.&#x27;, 'https://cricheroes.com/awards/categories/categories-middle-east')"><i></i></button>
+    <button class="cc-share" type="button" data-share aria-label="Share" onclick="shareLinkFunction()"><i></i></button>
   </header>
 
   <h2 class="cc-region"><img class="sparkle" src="../assets/img/ae250fc817924941.svg" alt=""><span class="cc-region__name">Middle East</span><img class="sparkle" src="../assets/img/ae250fc817924941.svg" alt=""></h2>
@@ -134,77 +134,88 @@
   <button class="btn-gold btn-gold--block" type="button" data-apply>Apply</button>
 </div>
 
+<!-- Libraries: the same ones the 2025 pages use (jQuery 3.7.1) -->
+<script src="../assets/js/jquery-min.js"></script>
+<script src="../assets/js/awards-common.js"></script>
 <script>
-(function () {
-  // Tabs switch the list in place; ?tab= picks the first tab shown.
-  var tabs = [].slice.call(document.querySelectorAll('.cc-tab'));
-  function select(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
-    if (focus) tab.focus();
-    tab.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  // Share: same function name as 2025; the fallbacks live in awards-common.js
+  async function shareLinkFunction() {
+    const shareTitle = "CricHeroes Awards 2026 – Middle East categories";
+    const commonShareText = "Check out CricHeroes Awards 2026 categories for the Middle East: Batter of the year, Most hundreds, Emerging batter, Veteran and Hall of fame.";
+    const shareLink = "https://cricheroes.com/awards/categories/categories-middle-east";
+    return shareContent(shareTitle, commonShareText, shareLink);
   }
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () { select(tab); });
-    tab.addEventListener('keydown', function (e) {
-      var next = e.key === 'ArrowRight' ? tabs[(i + 1) % tabs.length] : e.key === 'ArrowLeft' ? tabs[(i - 1 + tabs.length) % tabs.length] : null;
-      if (next) { e.preventDefault(); select(next, true); }
-    });
-  });
-  var wanted = new URLSearchParams(location.search).get('tab') || 'batting';
-  select(document.querySelector('.cc-tab[data-tab="' + wanted + '"]') || document.querySelector('.cc-tab[data-tab="batting"]'));
-
-  // Region filter sheet: pick a region, Apply opens that region's page.
-  var sheet = document.getElementById('region-sheet');
-  var backdrop = document.querySelector('.cc-backdrop');
-  var opener = null, chosen = null;
-  window.openRegionSheet = function () {
-    opener = document.activeElement;
-    backdrop.classList.add('is-open');
-    sheet.classList.add('is-open');
-    setTimeout(function () { sheet.querySelector('.cc-sheet__close').focus(); }, 50);
-  };
-  function close() {
-    backdrop.classList.remove('is-open');
-    sheet.classList.remove('is-open');
-    if (opener && opener.focus) opener.focus();
-  }
-  document.querySelectorAll('[data-sheet-close]').forEach(function (el) { el.addEventListener('click', close); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet.classList.contains('is-open')) close(); });
-  sheet.querySelectorAll('.cc-chip[data-href]').forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      sheet.querySelectorAll('.cc-chip[data-href]').forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-      chosen = chip.getAttribute('data-href');
-    });
-  });
-  sheet.querySelector('[data-apply]').addEventListener('click', function () {
-    if (!chosen) { close(); return; }
-    var keep = new URLSearchParams();
-    ['theme', 'platform'].forEach(function (k) { var v = window.DESIGN.params.get(k); if (v) keep.set(k, v); });
-    location.href = chosen + (keep.toString() ? '?' + keep.toString() : '');
-  });
-})();
 </script>
 <script>
-// List rows open one at a time (as in 2025).
-document.addEventListener('click', function (event) {
-  var head = event.target.closest('.cc-acc__head');
-  if (!head) return;
-  var open = head.getAttribute('aria-expanded') === 'true';
-  var list = head.closest('.cc-list, .cc-group');
-  list.querySelectorAll('.cc-acc__head[aria-expanded="true"]').forEach(function (other) {
-    other.setAttribute('aria-expanded', 'false');
-    document.getElementById(other.getAttribute('aria-controls')).hidden = true;
+  $(function () {
+    // Category tabs: switch the list in place; ?tab= picks the first tab shown
+    function showTab($tab, focus) {
+      $('.cc-tab').each(function () {
+        var on = this === $tab[0];
+        $(this).attr({'aria-selected': on ? 'true' : 'false', tabindex: on ? 0 : -1});
+        $('#' + $(this).attr('aria-controls')).prop('hidden', !on);
+      });
+      if (focus) $tab.trigger('focus');
+      $tab[0].scrollIntoView({block: 'nearest', inline: 'nearest'});
+    }
+    $('.cc-tab').on('click', function () { showTab($(this)); });
+    $('.cc-tab').on('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var $tabs = $('.cc-tab'), i = $tabs.index(this);
+      e.preventDefault();
+      showTab($tabs.eq((i + (e.key === 'ArrowRight' ? 1 : $tabs.length - 1)) % $tabs.length), true);
+    });
+    var wanted = new URLSearchParams(window.location.search).get('tab') || 'batting';
+    var $first = $('.cc-tab[data-tab="' + wanted + '"]');
+    showTab($first.length ? $first : $('.cc-tab[data-tab="batting"]'));
+
+    // List rows: one open at a time, sliding open and shut (as in 2025)
+    $('.cc-acc__panel').removeAttr('hidden').hide();
+    $('.cc-acc__head').on('click', function () {
+      var $head = $(this), $panel = $('#' + $head.attr('aria-controls'));
+      if ($head.attr('aria-expanded') === 'true') {
+        $head.attr('aria-expanded', 'false');
+        $panel.slideUp();
+      } else {
+        $head.closest('.cc-list, .cc-group').find('.cc-acc__head[aria-expanded="true"]').each(function () {
+          $(this).attr('aria-expanded', 'false');
+          $('#' + $(this).attr('aria-controls')).slideUp();
+        });
+        $head.attr('aria-expanded', 'true');
+        $panel.slideDown();
+      }
+      return false;
+    });
+
+    // Region drawer: pick a region, Apply opens that region's page (as in 2025)
+    var $drawer = $('#region-sheet'), $backdrop = $('.cc-backdrop');
+    var selectedUrl = '', $opener = null;
+    window.openRegionSheet = function () {
+      $opener = $(document.activeElement);
+      $backdrop.addClass('is-open');
+      $drawer.addClass('is-open');
+      setTimeout(function () { $drawer.find('.cc-sheet__close').trigger('focus'); }, 50);
+    };
+    function closeDrawer() {
+      $backdrop.removeClass('is-open');
+      $drawer.removeClass('is-open');
+      if ($opener) $opener.trigger('focus');
+    }
+    $('[data-sheet-close]').on('click', closeDrawer);
+    $(document).on('keydown', function (e) { if (e.key === 'Escape' && $drawer.hasClass('is-open')) closeDrawer(); });
+    $drawer.find('.cc-chip[data-href]').on('click', function () {
+      $drawer.find('.cc-chip[data-href]').attr('aria-pressed', 'false');
+      $(this).attr('aria-pressed', 'true');
+      selectedUrl = $(this).data('href');
+    });
+    $drawer.find('[data-apply]').on('click', function () {
+      if (!selectedUrl) { closeDrawer(); return; }
+      // Design copies only: keep ?theme= and ?platform=. The live site just opens selectedUrl.
+      var keep = new URLSearchParams();
+      ['theme', 'platform', 'v'].forEach(function (k) { var v = window.DESIGN.params.get(k); if (v) keep.set(k, v); });
+      window.location.href = selectedUrl + (keep.toString() ? '?' + keep.toString() : '');
+    });
   });
-  if (!open) {
-    head.setAttribute('aria-expanded', 'true');
-    document.getElementById(head.getAttribute('aria-controls')).hidden = false;
-  }
-});
 </script>
 </body>
 </html>

@@ -39,18 +39,21 @@
       <li><img src="../assets/img/48f222e48fed4659.png" alt="Dhruv Nair" onerror="this.onerror=null;this.src='../assets/img/default.jpg'"></li>
       <li><img src="../assets/img/6b88beac3c226293.png" alt="Krish Joshi" onerror="this.onerror=null;this.src='../assets/img/default.jpg'"></li>
     </ul>
-    <button class="share__btn" type="button" data-share onclick="shareVote()">Share your vote</button>
+    <button class="share__btn" type="button" data-share onclick="shareLink()">Share your vote</button>
   </main>
 </div>
 
+<!-- Libraries: the same ones the 2025 pages use (jQuery 3.7.1) -->
+<script src="../assets/js/jquery-min.js"></script>
+<script src="../assets/js/awards-common.js"></script>
 <script>
-function shareVote() {
-  var text = 'I have just cast my vote in the CricHeroes Awards 2026. You can vote too, check';
-  var url = 'https://cricheroes.com/awards/popularity-awards/emerging-batter-2026'
-    + '?utm_source=link_share&utm_medium=' + (window.DESIGN && window.DESIGN.inApp ? window.DESIGN.platform : 'web')
-    + '&utm_campaign=emerging_batter&utm_id=popularity_awards';
-  shareLink(text, url);
-}
+  // Share your vote: same function name and campaign tags as 2025
+  function shareLink() {
+    const commonShareText = 'I have just cast my vote in the CricHeroes Awards 2026. You can vote too, check';
+    const shareLink = 'https://cricheroes.com/awards/popularity-awards/emerging-batter-2026';
+    const campaign = '?utm_source=link_share&utm_medium=' + deviceType + '&utm_campaign=emerging_batter&utm_id=popularity_awards';
+    return shareContent(document.title, commonShareText, shareLink + campaign);
+  }
 </script>
 </body>
 </html>
