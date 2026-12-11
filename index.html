@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Awards 2026 screens</title>
 <style>
@@ -107,7 +108,7 @@ if (window.innerWidth < 840 && state.theme === 'both') state.theme = 'dark';
 var list = document.getElementById('list'), pick = document.getElementById('pick'), stage = document.getElementById('stage');
 
 // BUILD goes on every preview address so a browser never shows an older saved copy of a page.
-var BUILD = '1211103008';
+var BUILD = '1211css01';
 function urlFor(r, theme) { return r.url + (r.url.indexOf('?') > -1 ? '&' : '?') + (theme === 'light' ? 'theme=light&' : '') + 'v=' + BUILD; }
 
 function buildList(q) {

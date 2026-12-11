@@ -1,0 +1,25 @@
+/* Latest update article (Player of the Decade). New page in 2026, so there is no 2025 file of this name.
+   Loads after award-landing-page.css; the .tag pill is styled there. */
+
+.page--info { padding-bottom: 40px; }
+
+/* ---------- App bar: share (trailing) ----------
+   The share glyph is exported 32 × 28 and white, hanging 4 px / 2 px outside the 24 px slot.
+   Drawn as a mask so it takes the label colour in both themes, like the back arrow. */
+.app-bar__share { width: 24px; height: 24px; flex: none; position: relative; }
+.app-bar__share::after { content: ""; position: absolute; inset: -10px; }
+.app-bar__share i {
+  position: absolute; left: -4px; top: -2px; width: 32px; height: 28px;
+  background: var(--label-high);
+  -webkit-mask: url("../img/e9e8121624da33b6.svg") center / 32px 28px no-repeat;
+  mask: url("../img/e9e8121624da33b6.svg") center / 32px 28px no-repeat;
+}
+
+/* ---------- Latest update article (content doc, Dec 2026; not drawn in Figma) ---------- */
+.article { display: flex; flex-direction: column; gap: 20px; padding: 16px 16px 0; }
+.article__cover { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-12); border: 1px solid var(--gold-line); }
+.article__head { display: flex; flex-direction: column; gap: 8px; }
+.article__meta { display: flex; align-items: center; gap: 8px; margin: 0; }
+.article h2, .article h3, .article p { margin: 0; text-wrap: pretty; }
+.article__card { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.article__card ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--label-high); }

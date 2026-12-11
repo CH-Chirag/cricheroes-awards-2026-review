@@ -1,0 +1,64 @@
+/* Past winners: years, regions, year story (V07.1 / W04.1). Loads after award-landing-page.css. */
+
+/* ---------- Local tokens (Figma: Chips/*, Brand/Grey4, Labels/Grey/Muted) ---------- */
+:root,
+[data-theme="dark"] {
+  --chip-bg: #2c2c2e;            /* Chips/Muted Background/Grey */
+  --chip-line: #3a3a3c;          /* Brand/Grey4 */
+  --chip-label: #feffff;         /* Chips/Label/Black */
+  --chip-current: #104240;       /* Chips/Muted Background/Secondary (selected + disabled) */
+  --tab-line: #2c2c2e;           /* Labels/Grey/Muted */
+  --sheet-shadow: 0 -8px 32px rgba(0, 0, 0, .5);
+}
+[data-theme="light"] {
+  --chip-bg: #f2f2f7;
+  --chip-line: #d1d1d6;
+  --chip-label: #0b0b0b;
+  --chip-current: #d1eae9;
+  --tab-line: #e5e5ea;
+  --sheet-shadow: 0 -8px 32px rgba(0, 0, 0, .5);
+}
+
+.page--past { padding-bottom: 32px; }
+
+/* ---------- Filter chip (Filter chip component, 33 px high, stroke inside) ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; flex: none;
+  padding: 7px; border: 1px solid var(--chip-line); border-radius: 8px;
+  background: var(--chip-bg); color: var(--chip-label);
+  font-size: 14px; font-weight: 400; line-height: normal; white-space: nowrap; text-align: center;
+}
+.chip.is-selected { background: var(--gold); border-color: transparent; color: var(--white); }
+.chip:disabled, .chip[aria-disabled="true"] { cursor: default; }
+.chip--off { opacity: .35; color: var(--white); }          /* Filter chip · disabled (2025 during voting) */
+.chip--current { background: var(--chip-current); border-color: transparent; opacity: .4; }  /* selected + disabled */
+.chip__chevron { width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; }
+.chip__chevron img { width: 5px; height: 9px; transform: rotate(90deg); }
+
+/* ---------- Past winners body (V07.1 / W04.1) ---------- */
+.past { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 8px 16px 0; }
+.years { display: flex; gap: 8px; width: 100%; overflow-x: auto; scrollbar-width: none; }
+.years::-webkit-scrollbar { display: none; }
+.year-panel { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+.year-panel[hidden] { display: none; }
+
+.region-card {
+  display: flex; align-items: center; gap: 16px;
+  min-height: 88px; padding: 20px; width: 100%;
+}
+.region-card__name { flex: 1 0 0; min-width: 0; font-size: 16px; font-weight: 500; color: var(--label-high); }
+.region-card__go { width: 20px; height: 20px; flex: none; transform: rotate(180deg); }   /* left-pointing asset, rotated */
+.region-card__icons { display: flex; align-items: center; gap: 4px; flex: none; }
+
+/* Map icons: frames clip their art (the Figma clip masks are plain rectangles) */
+.map { position: relative; overflow: hidden; flex: none; width: 40px; height: 40px; }
+.map img { position: absolute; max-width: none; width: auto; height: auto; }
+.map--in img { inset: 3.12% 8.25% 3.14% 8.22%; width: 83.53%; height: 93.74%; }
+.map--me img { inset: 13.93% 0 0 0; width: 100%; height: 86.07%; }
+.map--am .map__north { top: -.21%; left: 15.74%; width: 68.23%; height: 40.6%; }
+.map--am .map__south { top: 31.7%; left: 36.57%; width: 47.92%; height: 68.3%; }
+.map--au { width: 39.789px; height: 28px; }
+.map--au img { top: 10.75%; left: 14.79%; width: 70.42%; height: 78.5%; }
+
+.year-story { display: flex; flex-direction: column; gap: 8px; padding: 20px; width: 100%; }
+.year-story .header-s { white-space: nowrap; }

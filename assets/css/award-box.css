@@ -1,0 +1,62 @@
+/* The award box (V12 / W11). Loads after award-landing-page.css. */
+
+.page--info { padding-bottom: 40px; }
+
+/* ---------- Award box ---------- */
+.box-hero { display: flex; flex-direction: column; align-items: center; padding: 24px 24px 40px; text-align: center; overflow: hidden; }
+.box-hero .eyebrow { margin-top: 28px; }
+.box-hero__title { margin-top: 8px; white-space: nowrap; }
+.box-hero__intro { margin-top: 16px; }
+
+/* Gala / Print: mat + gold edge + shadow, photo inset 6 px with radius 11 */
+.print {
+  position: relative; display: flex; padding: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--r-16);
+  box-shadow: 0 16px 30px -6px rgba(0, 0, 0, .6);
+  overflow: hidden;
+}
+.print img { width: 100%; height: 100%; object-fit: cover; border-radius: 11px; }
+
+/* Gala / Fan hero: 312 × 300, three prints fanned (left +11°, right −11°, front upright) */
+.fan { position: relative; width: 312px; height: 300px; flex: none; }
+.fan .print { position: absolute; background: #1c1c1e; }   /* Figma keeps the fan's mats dark in the light theme too (light Hero 1593:23882) */
+.fan__left  { left: -2.46px; top: 68.47px; width: 150px; height: 200px; transform: rotate(11deg); }
+.fan__right { left: 167.7px; top: 13.85px; width: 150px; height: 200px; transform: rotate(-11deg); }
+.fan__front { left: 71px; top: 20px; width: 170px; height: 226px; box-shadow: 0 20px 36px -6px rgba(0, 0, 0, .7); }
+
+/* Items: label + pieces card (radius 24, px 12, py 4) */
+.box-items { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 0 16px; }
+.pieces {
+  width: 100%; margin: 0; padding: 4px 12px; list-style: none;
+  background: var(--bg-elevated);
+  border: 1px solid var(--gold-line);
+  border-radius: 24px;
+}
+.piece { display: flex; align-items: center; gap: 16px; padding: 12px 0; }
+.piece + .piece { border-top: 1px solid transparent; border-image: linear-gradient(90deg, rgba(113, 68, 31, .22), rgba(178, 137, 96, .22) 25%, rgba(203, 142, 64, .22) 50%, rgba(178, 137, 96, .22) 75%, rgba(113, 68, 31, .22)) 1; }
+.piece__img { width: 96px; height: 96px; flex: none; object-fit: cover; border: 1px solid var(--gold-line); border-radius: var(--r-16); }
+.piece__text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.piece__index { font-size: 10px; font-weight: 700; color: var(--yellow); white-space: pre; }
+
+/* Closing: pt 40, print 240 × 320, line, gold title */
+.box-closing { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 40px 16px 0; text-align: center; }
+.box-closing .print { width: 240px; height: 320px; margin-bottom: 16px; }
+[data-theme="light"] .box-closing .print { box-shadow: 0 16px 30px -6px rgba(112, 69, 31, .21); }
+
+/* What you get: pt 40, gap 24, tiers card (px 20, py 8) */
+.box-get { display: flex; flex-direction: column; gap: 24px; padding: 40px 16px 0; }
+.tiers { margin: 0; padding: 8px 20px; list-style: none; }
+.tier { display: flex; align-items: center; gap: 16px; padding: 16px 0; }
+.tier + .tier { border-top: 1px solid transparent; border-image: linear-gradient(90deg, rgba(113, 68, 31, .25), rgba(178, 137, 96, .25) 25%, rgba(203, 142, 64, .25) 50%, rgba(178, 137, 96, .25) 75%, rgba(113, 68, 31, .25)) 1; }
+.tier__text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.medal {
+  width: 40px; height: 40px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--r-pill); border: 1px solid #71441f;
+  font-size: 14px; font-weight: 600; color: var(--white);
+}
+.medal--gold   { background: var(--gold); }
+.medal--silver { background: linear-gradient(90deg, #6e6e6e, #c9c9c9 50%, #6e6e6e); }
+.medal--bronze { background: linear-gradient(90deg, #5a3a22, #a8714a 50%, #5a3a22); }

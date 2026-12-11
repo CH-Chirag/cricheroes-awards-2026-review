@@ -1,0 +1,21 @@
+/* Popularity Awards · categories list (V02.1 / W02.1). Loads after award-landing-page.css. */
+
+/* ---------- App bar extras ---------- */
+.app-bar__trail { position: relative; display: block; }
+.app-bar__trail::after { content: ""; position: absolute; inset: -10px; }   /* 44 px tap area */
+.app-bar__trail img { width: 24px; height: 24px; }
+
+/* ---------- V02.1 / W02.1 · Categories list ---------- */
+.cats { display: flex; flex-direction: column; gap: 16px; padding: 24px 16px 24px; }
+.cats__intro { font-size: 13px; font-weight: 400; text-align: center; color: var(--label-high); text-wrap: balance; }
+.cats__intro b { font-weight: 500; }
+.cats__list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cat-link {
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--r-12);
+  font-size: 14px; font-weight: 400; color: var(--label-high); text-align: center;
+}
+.cat-link:active { filter: brightness(.94); }
