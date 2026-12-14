@@ -1,0 +1,5 @@
+/* Have a question? (V15 / W14). The Google Form sits in a frame under our app bar,
+   so the back button is always there. The frame fills the rest of the screen and scrolls inside. */
+.page--form { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.page--form .app-bar { flex: none; }
+.form-frame { flex: 1; min-height: 0; width: 100%; border: 0; background: #fff; }

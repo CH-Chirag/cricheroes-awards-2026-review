@@ -229,11 +229,15 @@ p, h1, h2, h3, h4 { margin: 0; font-weight: inherit; font-size: inherit; }
 .dots { display: flex; justify-content: center; height: 4px; }
 
 /* Slick (the 2025 slider plugin). Only the rules the plugin needs to work; the look stays ours.
-   One slide fills the list; the list's right padding lets the next card show at the edge. */
+   The card in view sits in the middle; equal padding on both sides lets the cards before and after show at the edges. */
 .carousel.slick-initialized { display: block; overflow: visible; padding: 0; scroll-snap-type: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.carousel .slick-list { position: relative; overflow: hidden; margin: 0; padding: 0 40px 0 16px; }
+.carousel .slick-list { position: relative; overflow: hidden; margin: 0; padding: 0 28px; transition: padding .5s ease; }
+/* The first card lines up with the page's left margin and the last with the right; the cards between sit in the middle. */
+.carousel.is-first .slick-list { padding: 0 44px 0 12px; }
+.carousel.is-last .slick-list { padding: 0 12px 0 44px; }
+@media (prefers-reduced-motion: reduce) { .carousel .slick-list { transition: none; } }
 .carousel .slick-track { position: relative; left: 0; top: 0; display: flex; align-items: stretch; }
-.carousel .slick-slide { flex: none; height: auto; max-width: none; margin-right: 8px; outline: 0; }
+.carousel .slick-slide { flex: none; height: auto; max-width: none; margin: 0 4px; outline: 0; }
 .carousel .slick-slide img { -webkit-user-drag: none; }
 /* Slick's dots: <ul class="slick-dots"><li><button> */
 .dots .slick-dots { display: flex; gap: 4px; justify-content: center; margin: 0; padding: 0; list-style: none; }
@@ -319,7 +323,7 @@ p, h1, h2, h3, h4 { margin: 0; font-weight: inherit; font-size: inherit; }
 
 /* Films: 296 × 167 thumbnails, radius 12 */
 .video-card { width: 296px; border-radius: var(--r-12); }
-.video-card img { width: 296px; height: 167px; }
+.video-card img { width: 100%; height: auto; aspect-ratio: 296 / 167; object-fit: cover; }
 
 /* Hear the winners: quote cards */
 .quote-card { margin: 0; width: calc(100% - 32px); max-width: 382px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
