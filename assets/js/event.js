@@ -17,11 +17,11 @@
     var over = window.DESIGN && window.DESIGN.params.get('event') === 'countdown-over';
     var pad = function (n) { return n < 10 ? '0' + n : String(n); };
     var timer, started = false;
-    // New in 2026: a number that changes gets .is-tick, which plays a short dip (award-landing-page.css). Not on first paint.
-    var set = function (node, text) {
+    // New in 2026: days, hours and minutes get .is-tick when they change, which plays a short dip (award-landing-page.css). Not on first paint.
+    var set = function (node, text, quiet) {
       if (node.textContent === text) return;
       node.textContent = text;
-      if (!started) return;
+      if (!started || quiet) return;
       node.classList.remove('is-tick');
       void node.offsetWidth;                 // lets the animation start again
       node.classList.add('is-tick');
@@ -36,7 +36,7 @@
       set(el.d, pad(Math.floor(left / 864e5)));
       set(el.h, pad(Math.floor(left % 864e5 / 36e5)));
       set(el.m, pad(Math.floor(left % 36e5 / 6e4)));
-      set(el.s, pad(Math.floor(left % 6e4 / 1e3)));
+      set(el.s, pad(Math.floor(left % 6e4 / 1e3)), true);   // seconds change quietly: a dip every second is too busy
       started = true;
     };
     tick();
