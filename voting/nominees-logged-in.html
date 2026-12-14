@@ -226,14 +226,21 @@
           const percentage = nominee['poll_result']?.toFixed(0);
           // 2026 design: the Vote now button gives way to the vote count and bar
           $(`#voteBox_${nominee._id} .voteNow`).replaceWith(
-            `<div class="poll"><p class="poll__count">${nominee['total_votes']} <span>Votes</span></p>`
+            `<div class="poll"><p class="poll__count"><b data-count="${nominee['total_votes']}">0</b> <span>Votes</span></p>`
             + `<div class="poll__bar" id="votePoll_${nominee._id}" role="img" aria-label="${percentage}% of votes"><span class="fill poll__fill" data-percentage="${percentage}"></span></div></div>`);
           $(`#votePoll_${nominee._id}`).barfiller({barColor: 'var(--gold)', tooltip: false, duration: 600});
         }
+        // New in 2026: the vote counts tick up while the bars fill (straight to the number for reduced motion)
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        $('.poll__count [data-count]').each(function () {
+          const $num = $(this), total = Number($num.data('count')) || 0;
+          if (calm) { $num.text(total); return; }
+          $({n: 0}).animate({n: total}, {duration: 600, easing: 'swing', step: function (now) { $num.text(Math.round(now)); }, complete: function () { $num.text(total); }});
+        });
       }
       // 2026 design: tick on the nominee you voted for
       if (data.status === true && !$card.find('.voted-badge').length) {
-        $card.addClass('is-voted').append('<span class="voted-badge" role="img" aria-label="Your vote"><img src="../assets/img/afd0b8e949d6ad93.svg" alt=""></span>');
+        $card.addClass('is-voted').append('<span class="voted-badge is-new" role="img" aria-label="Your vote"><img src="../assets/img/afd0b8e949d6ad93.svg" alt=""></span>');
       }
     }
   });

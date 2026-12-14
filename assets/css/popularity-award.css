@@ -120,3 +120,7 @@ button.band:active, a.band:active { filter: brightness(.92); }
 }
 .toast.is-open { opacity: 1; transform: translate(-50%, 0); }
 @media (min-width: 480px) { .toast { max-width: 382px; } }
+
+/* ---------- Small motion (proposed 14 Dec 2026, not in Figma): the tick pops in when a vote is registered ---------- */
+@keyframes badge-pop { 0% { opacity: 0; transform: scale(.4); } 70% { opacity: 1; transform: scale(1.12); } 100% { transform: none; } }
+.voted-badge.is-new { animation: badge-pop .45s ease-out .5s both; }

@@ -208,3 +208,20 @@ function scrollToTop() {
   document.body.scrollTop = 0; // For Safari
   document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE, and Opera
 }
+
+// New in 2026: fade-up on scroll. Matching elements get .is-in once, when they come into view.
+// The hidden start state only applies once this has run (html.js-reveal), so nothing stays hidden without it.
+function revealOnScroll(selector) {
+  if (!('IntersectionObserver' in window)) return;
+  var $items = $(selector);
+  if (!$items.length) return;
+  $('html').addClass('js-reveal');
+  var watcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      $(entry.target).addClass('is-in');
+      watcher.unobserve(entry.target);
+    });
+  }, {rootMargin: '0px 0px -6% 0px'});
+  $items.each(function () { watcher.observe(this); });
+}

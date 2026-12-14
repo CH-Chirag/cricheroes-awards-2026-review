@@ -16,7 +16,16 @@
     var target = new Date(EVENT.start).getTime();
     var over = window.DESIGN && window.DESIGN.params.get('event') === 'countdown-over';
     var pad = function (n) { return n < 10 ? '0' + n : String(n); };
-    var timer;
+    var timer, started = false;
+    // New in 2026: a number that changes gets .is-tick, which plays a short dip (award-landing-page.css). Not on first paint.
+    var set = function (node, text) {
+      if (node.textContent === text) return;
+      node.textContent = text;
+      if (!started) return;
+      node.classList.remove('is-tick');
+      void node.offsetWidth;                 // lets the animation start again
+      node.classList.add('is-tick');
+    };
     var tick = function () {
       var left = over ? 0 : target - Date.now();
       if (left <= 0) {                       // as in 2025: the countdown goes away once the time has passed
@@ -24,10 +33,11 @@
         clearInterval(timer);
         return;
       }
-      el.d.textContent = pad(Math.floor(left / 864e5));
-      el.h.textContent = pad(Math.floor(left % 864e5 / 36e5));
-      el.m.textContent = pad(Math.floor(left % 36e5 / 6e4));
-      el.s.textContent = pad(Math.floor(left % 6e4 / 1e3));
+      set(el.d, pad(Math.floor(left / 864e5)));
+      set(el.h, pad(Math.floor(left % 864e5 / 36e5)));
+      set(el.m, pad(Math.floor(left % 36e5 / 6e4)));
+      set(el.s, pad(Math.floor(left % 6e4 / 1e3)));
+      started = true;
     };
     tick();
     timer = setInterval(tick, 1000);

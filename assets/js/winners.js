@@ -10,6 +10,9 @@
 $(document).ready(function () {
   var searchParams = new URLSearchParams(window.location.search);
 
+  // New in 2026: winner cards fade up as they come into view (awards-common.js, winners.css)
+  revealOnScroll('.winner-card');
+
   // Design copies only: keep ?theme= and ?platform= when the script changes page. The live site just sets location.
   function go(href) {
     var url = new URL(href, window.location.href);

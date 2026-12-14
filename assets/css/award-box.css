@@ -60,3 +60,11 @@
 .medal--gold   { background: var(--gold); }
 .medal--silver { background: linear-gradient(90deg, #6e6e6e, #c9c9c9 50%, #6e6e6e); }
 .medal--bronze { background: linear-gradient(90deg, #5a3a22, #a8714a 50%, #5a3a22); }
+
+/* ---------- Small motion (proposed 14 Dec 2026, not in Figma): the three prints start stacked and fan out once ---------- */
+@keyframes fan-left  { from { opacity: 0; transform: translate(73px, -40px) rotate(0deg); } to { opacity: 1; transform: rotate(11deg); } }
+@keyframes fan-right { from { opacity: 0; transform: translate(-90px, 12px) rotate(0deg); } to { opacity: 1; transform: rotate(-11deg); } }
+@keyframes fan-front { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+.fan__front { animation: fan-front .5s ease-out both; }
+.fan__left  { animation: fan-left .7s cubic-bezier(.2, .8, .2, 1) .3s both; }
+.fan__right { animation: fan-right .7s cubic-bezier(.2, .8, .2, 1) .3s both; }
