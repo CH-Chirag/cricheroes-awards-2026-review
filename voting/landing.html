@@ -33,7 +33,7 @@
     <a class="btn-gold hero__cta" href="know-more.html">How the Awards work</a>
   </section>
 
-  <!-- Countdown + add to calendar: carried over from the 2025 build (not drawn in Figma). Event: 27 Jan 2027 (date from the content doc; the 12:00 pm IST time is assumed). ?event=countdown-over shows the state after the reveal time. -->
+  <!-- Countdown (the Add event to calendar button was removed, content doc 16 Dec 2026): carried over from the 2025 build (not drawn in Figma). Event: 27 Jan 2027 (date from the content doc; the 12:00 pm IST time is assumed). ?event=countdown-over shows the state after the reveal time. -->
   <section class="event" aria-labelledby="h-event">
     <div class="card event__card">
       <p class="label-m-em c-yellow" id="h-event">Winners revealed on 27&nbsp;Jan&nbsp;2027</p>
@@ -43,7 +43,6 @@
         <li><span class="countdown__num" id="minutes">00</span><span class="label-s c-medium">Minutes</span></li>
         <li><span class="countdown__num" id="seconds">00</span><span class="label-s c-medium">Seconds</span></li>
       </ul>
-      <a class="btn-outline" id="addEventToCalendar" href="#" data-ics="../assets/calendar/invite.ics">Add event to calendar</a>
     </div>
   </section>
 
@@ -112,7 +111,8 @@
   <section class="section" aria-labelledby="h-updates">
     <h2 class="gala-head" id="h-updates"><span class="gala-head__text">Latest updates</span></h2>
     <div class="carousel" data-carousel="updates">
-      <article class="card update-card" data-when="before">
+      <!-- Content doc, 16 Dec 2026: only the Player of the decade card shows for now. The other cards are kept with "hidden"; remove it to bring a card back. -->
+      <article class="card update-card" hidden data-when="before">
         <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
         <div class="update-card__text">
           <p class="update-card__meta"><span class="tag">New</span><span class="label-s c-medium">December&nbsp;2026</span></p>
@@ -125,7 +125,7 @@
         <img class="ring ring--150 t-light" src="../assets/img/06473c9afdb7aaa5.svg" alt="">
         <img class="ring ring--93 t-light" src="../assets/img/b546c1188a3ebb57.svg" alt="">
       </article>
-      <article class="card update-card" data-when="open voted">
+      <article class="card update-card" hidden data-when="open voted">
         <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
         <div class="update-card__text">
           <p class="update-card__meta"><span class="tag">Live</span><span class="label-s c-medium">7&nbsp;January&nbsp;2027</span></p>
@@ -138,7 +138,7 @@
         <img class="ring ring--150 t-light" src="../assets/img/06473c9afdb7aaa5.svg" alt="">
         <img class="ring ring--93 t-light" src="../assets/img/b546c1188a3ebb57.svg" alt="">
       </article>
-      <article class="card update-card" data-when="closed">
+      <article class="card update-card" hidden data-when="closed">
         <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
         <div class="update-card__text">
           <p class="update-card__meta"><span class="tag">Voting closed</span><span class="label-s c-medium">24&nbsp;January&nbsp;2027</span></p>
@@ -155,7 +155,7 @@
         <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
         <div class="update-card__text">
           <p class="update-card__meta"><span class="tag">New</span></p>
-          <h3 class="label-l c-high">Introducing Player of the Decade</h3>
+          <h3 class="label-l c-high">Introducing Player of the decade</h3>
           <p class="label-s c-medium">Our first-ever award for the players who have been with us every season since 2017. One for Tennis, one for&nbsp;Leather.</p>
         </div>
         <a class="btn-gold btn-gold--block" href="update-player-of-the-decade.html">See the criteria</a>
@@ -164,7 +164,7 @@
         <img class="ring ring--150 t-light" src="../assets/img/06473c9afdb7aaa5.svg" alt="">
         <img class="ring ring--93 t-light" src="../assets/img/b546c1188a3ebb57.svg" alt="">
       </article>
-      <article class="card update-card">
+      <article class="card update-card" hidden>
         <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
         <div class="update-card__text">
           <p class="update-card__meta"><span class="tag">Stories</span></p>
@@ -177,7 +177,7 @@
         <img class="ring ring--150 t-light" src="../assets/img/06473c9afdb7aaa5.svg" alt="">
         <img class="ring ring--93 t-light" src="../assets/img/b546c1188a3ebb57.svg" alt="">
       </article>
-      <article class="card update-card">
+      <article class="card update-card" hidden>
         <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
         <div class="update-card__text">
           <p class="update-card__meta"><span class="tag">Guide</span></p>
@@ -190,7 +190,7 @@
         <img class="ring ring--150 t-light" src="../assets/img/06473c9afdb7aaa5.svg" alt="">
         <img class="ring ring--93 t-light" src="../assets/img/b546c1188a3ebb57.svg" alt="">
       </article>
-      <article class="card update-card">
+      <article class="card update-card" hidden>
         <img class="update-card__image" src="../assets/img/update-cover-awards-2025.png" alt="" width="1200" height="630">
         <div class="update-card__text">
           <p class="update-card__meta"><span class="label-s c-medium">December&nbsp;2026</span></p>
@@ -212,7 +212,7 @@
   <section class="section section--inset" aria-labelledby="h-box">
     <h2 class="gala-head" id="h-box"><span class="gala-head__text">What's in the Award box?</span></h2>
     <a class="award-box" href="award-box.html" aria-label="Everything a winner takes home. See what's inside">
-      <img class="award-box__img" src="../assets/img/award-box.jpg" alt="The CricHeroes award box">
+      <img class="award-box__img" src="../assets/img/award-box-reveal.jpg" alt="The CricHeroes award, under wraps">
       <span class="award-box__fade" aria-hidden="true"></span>
       <span class="award-box__caption">
         <span class="header-s c-white">Everything a winner takes&nbsp;home</span>
@@ -225,8 +225,8 @@
     </a>
   </section>
 
-  <!-- Watch the films -->
-  <section class="section" aria-labelledby="h-films">
+  <!-- Watch the films: hidden until the film is ready (content doc, 16 Dec 2026). Remove "hidden" to show it. -->
+  <section class="section" aria-labelledby="h-films" hidden>
     <h2 class="gala-head" id="h-films"><span class="gala-head__text">Watch the films</span></h2>
     <div class="carousel" data-carousel="films">
       <a class="card video-card" href="#" onclick="designNote('film', 'plays the awards film (YouTube)'); return false;" aria-label="Play film 1">
@@ -242,30 +242,42 @@
     <div class="dots" data-dots="films" aria-hidden="true"></div>
   </section>
 
-  <!-- In their words: names from the content doc; awards and quotes are still to come -->
+  <!-- In their words: names, awards and quotes from the content doc (16 Dec 2026) -->
   <section class="section" aria-labelledby="h-words">
     <h2 class="gala-head" id="h-words"><span class="gala-head__text">In their words</span></h2>
     <div class="carousel" data-carousel="words">
+      <!-- Quotes from the content doc; two more to come. Photos from the team (16 Dec 2026). -->
       <figure class="card quote-card">
         <figcaption class="quote-card__person">
-          <img class="quote-card__avatar quote-card__avatar--ring" src="../assets/img/7dbf07ec4da72ce0.png" alt="">
+          <img class="quote-card__avatar quote-card__avatar--ring" src="../assets/img/quote-sattar-javid.jpg" alt="">
           <span class="quote-card__name">
             <span class="label-l c-high">Sattar Javid</span>
-            <span class="label-m c-yellow">Award of 2025 to be added</span>
+            <span class="label-m c-yellow">Bowler of the year 2025, and 3 more&nbsp;awards</span>
           </span>
         </figcaption>
-        <blockquote class="label-m c-medium">Quote to come, in their own&nbsp;words.</blockquote>
+        <blockquote class="label-m c-medium">Never imagined being named Bowler of the Year at 53! Thank you, CricHeroes, for recognising and motivating players of all&nbsp;ages.</blockquote>
         <span class="quote-card__mark title-m gold-text" aria-hidden="true">“</span>
       </figure>
       <figure class="card quote-card">
         <figcaption class="quote-card__person">
-          <img class="quote-card__avatar quote-card__avatar--ring" src="../assets/img/7dbf07ec4da72ce0.png" alt="">
+          <img class="quote-card__avatar quote-card__avatar--ring" src="../assets/img/quote-salman-khan.jpg" alt="">
           <span class="quote-card__name">
-            <span class="label-l c-high">Bhuvi</span>
-            <span class="label-m c-yellow">Award of 2025 to be added</span>
+            <span class="label-l c-high">Salman Khan</span>
+            <span class="label-m c-yellow">Emerging batter of&nbsp;2025</span>
           </span>
         </figcaption>
-        <blockquote class="label-m c-medium">Quote to come, in their own&nbsp;words.</blockquote>
+        <blockquote class="label-m c-medium">It’s an honour to be one of the CricHeroes Award winners of 2025. This means a lot to&nbsp;me.</blockquote>
+        <span class="quote-card__mark title-m gold-text" aria-hidden="true">“</span>
+      </figure>
+      <figure class="card quote-card">
+        <figcaption class="quote-card__person">
+          <img class="quote-card__avatar quote-card__avatar--ring" src="../assets/img/quote-jagdish-desai.jpg" alt="">
+          <span class="quote-card__name">
+            <span class="label-l c-high">Jagdish Desai</span>
+            <span class="label-m c-yellow">Veteran all-rounder of 2025, and 2 more&nbsp;awards</span>
+          </span>
+        </figcaption>
+        <blockquote class="label-m c-medium">The trophy and gifts mean a lot to me and will always be special. Grateful to the entire team for recognising and encouraging local cricketers like&nbsp;me.</blockquote>
         <span class="quote-card__mark title-m gold-text" aria-hidden="true">“</span>
       </figure>
     </div>
@@ -310,6 +322,7 @@
   $(function () {
     $('.carousel').each(function () {
       var $slider = $(this);
+      $slider.children('[hidden]').remove();   // cards switched off for now stay out of the slider
       // First card sits on the left margin, last on the right, the rest in the middle (see .is-first / .is-last).
       function edge(index, count) {
         $slider.toggleClass('is-first', index === 0).toggleClass('is-last', count > 1 && index === count - 1);

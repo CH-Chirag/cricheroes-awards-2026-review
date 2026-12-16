@@ -350,6 +350,8 @@ p, h1, h2, h3, h4 { margin: 0; font-weight: inherit; font-size: inherit; }
 .event__card { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 20px; text-align: center; }
 .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; }
 .countdown[hidden] { display: none; }
+.section[hidden] { display: none; }   /* a landing section switched off for now, e.g. Watch the films (16 Dec 2026) */
+.update-card[hidden] { display: none; }   /* a Latest updates card switched off for now (16 Dec 2026) */
 .countdown li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px; border-radius: var(--r-12); background: var(--bg); border: 1px solid var(--label-low); }
 .countdown__num { font-size: 28px; font-weight: 500; font-variant-numeric: tabular-nums; background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .btn-outline {
@@ -389,8 +391,9 @@ p, h1, h2, h3, h4 { margin: 0; font-weight: inherit; font-size: inherit; }
 /* ==================== Error (V13 / W12) ==================== */
 .page--error { padding-bottom: 32px; }
 
-/* Error spotlight starts 16 px below the app bar's top edge (Figma y 68 with the 52 px status bar). */
-.page-bg .spotlight--16 { top: 16px; }
+/* Error spotlight: Figma starts it 16 px down, which left a dark strip that cut the light off at the top (review, 16 Dec 2026).
+   It now starts at the top edge, like the landing. */
+.page-bg .spotlight--16 { top: 0; }
 
 .app-bar h1.app-bar__title { margin: 0; }
 
